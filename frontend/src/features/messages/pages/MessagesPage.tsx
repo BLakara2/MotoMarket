@@ -25,7 +25,7 @@ export default function MessagesPage() {
         <Grid size={{ xs: 12, md: 8 }}>
           <Paper sx={{ p: 2.5, minHeight: 420, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Box sx={{ textAlign: 'center', maxWidth: 360 }}>
-              <Avatar sx={{ mx: 'auto', mb: 2, width: 64, height: 64, background: 'linear-gradient(135deg,#7C3AED,#4F46E5)' }}>
+              <Avatar sx={{ mx: 'auto', mb: 2, width: 64, height: 64, background: 'linear-gradient(135deg,#047857,#0F766E)' }}>
                 <MessageIcon />
               </Avatar>
               <Typography variant="h6" sx={{ fontWeight: 800 }}>Sélectionnez une conversation</Typography>

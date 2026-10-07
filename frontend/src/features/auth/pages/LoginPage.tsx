@@ -78,10 +78,10 @@ export default function LoginPage() {
           color: '#fff',
           position: 'relative',
           overflow: 'hidden',
-          background: 'linear-gradient(140deg, #0F172A 0%, #2E1065 55%, #5B21B6 100%)',
+          background: 'linear-gradient(140deg, #0F172A 0%, #022C22 55%, #065F46 100%)',
         }}
       >
-        <Box sx={{ position: 'absolute', inset: 0, background: 'radial-gradient(500px 300px at 80% 10%, rgba(167,139,250,0.35), transparent), url(https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=1200&auto=format&fit=crop) center/cover', opacity: 0.28 }} />
+        <Box sx={{ position: 'absolute', inset: 0, background: 'radial-gradient(500px 300px at 80% 10%, rgba(52,211,153,0.35), transparent), url(https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=1200&auto=format&fit=crop) center/cover', opacity: 0.28 }} />
         <Box sx={{ position: 'relative' }}>
           <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
             <Box sx={{ width: 44, height: 44, borderRadius: 3, bgcolor: 'rgba(255,255,255,0.14)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(255,255,255,0.2)' }}>
@@ -106,7 +106,7 @@ export default function LoginPage() {
               const I = Icon as typeof ShieldIcon;
               return (
                 <Stack key={i} direction="row" spacing={1.5} sx={{ alignItems: 'center', bgcolor: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 3, p: 1.5 }}>
-                  <I fontSize="small" sx={{ color: '#C4B5FD' }} />
+                  <I fontSize="small" sx={{ color: '#A7F3D0' }} />
                   <Typography variant="body2" sx={{ fontWeight: 600 }}>{label as string}</Typography>
                 </Stack>
               );

@@ -128,7 +128,7 @@ export default function ListingDetailPage() {
                   />
                 </Box>
               ) : (
-                <Box sx={{ height: { xs: 300, md: 460 }, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: '#EDE9FE' }}>
+                <Box sx={{ height: { xs: 300, md: 460 }, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: '#D1FAE5' }}>
                   <Typography color="text.secondary" sx={{ fontWeight: 600 }}>Aucune photo</Typography>
                 </Box>
               )}
@@ -148,7 +148,7 @@ export default function ListingDetailPage() {
                         flexShrink: 0,
                         objectFit: 'cover',
                         cursor: 'pointer',
-                        border: i === selectedImg ? '2.5px solid #7C3AED' : '2px solid transparent',
+                        border: i === selectedImg ? '2.5px solid #047857' : '2px solid transparent',
                         opacity: i === selectedImg ? 1 : 0.65,
                         transition: 'all .2s',
                       }}
@@ -301,7 +301,7 @@ export default function ListingDetailPage() {
                 </Button>
               </Paper>
 
-              <Paper sx={{ p: 2.5, color: '#fff', background: 'linear-gradient(135deg,#1E293B,#4C1D95)' }}>
+              <Paper sx={{ p: 2.5, color: '#fff', background: 'linear-gradient(135deg,#1E293B,#065F46)' }}>
                 <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
                   <VerifiedIcon />
                   <Typography variant="body2" sx={{ fontWeight: 600 }}>

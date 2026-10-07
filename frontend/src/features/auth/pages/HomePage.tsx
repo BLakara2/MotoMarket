@@ -123,7 +123,7 @@ export default function HomePage() {
             position: 'absolute',
             inset: 0,
             background:
-              'linear-gradient(100deg, rgba(10,10,25,0.94) 0%, rgba(20,16,50,0.82) 42%, rgba(76,29,149,0.45) 75%, rgba(10,10,25,0.35) 100%)',
+              'linear-gradient(100deg, rgba(10,10,25,0.94) 0%, rgba(20,16,50,0.82) 42%, rgba(6,78,59,0.45) 75%, rgba(10,10,25,0.35) 100%)',
           }}
         />
         <Box
@@ -132,7 +132,7 @@ export default function HomePage() {
             position: 'absolute',
             inset: 0,
             background:
-              'radial-gradient(700px 340px at 80% 15%, rgba(139,92,246,0.35), transparent), radial-gradient(500px 300px at 10% 90%, rgba(79,70,229,0.3), transparent)',
+              'radial-gradient(700px 340px at 80% 15%, rgba(16,185,129,0.35), transparent), radial-gradient(500px 300px at 10% 90%, rgba(15,118,110,0.3), transparent)',
           }}
         />
 
@@ -143,7 +143,7 @@ export default function HomePage() {
                 <Chip
                   icon={<BoltIcon sx={{ fontSize: 16 }} />}
                   label="N°1 moto à Madagascar"
-                  sx={{ bgcolor: 'rgba(139,92,246,0.18)', color: '#DDD6FE', border: '1px solid rgba(167,139,250,0.4)', fontWeight: 700 }}
+                  sx={{ bgcolor: 'rgba(16,185,129,0.18)', color: '#A7F3D0', border: '1px solid rgba(52,211,153,0.4)', fontWeight: 700 }}
                 />
                 <Chip
                   icon={<VerifiedIcon sx={{ fontSize: 16 }} />}
@@ -155,7 +155,7 @@ export default function HomePage() {
               <Typography variant="h1" className="text-balance" sx={{ fontSize: { xs: '2.4rem', md: '3.8rem' } }}>
                 Motos, pièces &
                 <br />
-                <Box component="span" sx={{ background: 'linear-gradient(90deg,#A78BFA,#E879F9)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>
+                <Box component="span" sx={{ background: 'linear-gradient(90deg,#34D399,#2DD4BF)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>
                   accessoires.
                 </Box>
               </Typography>
@@ -224,13 +224,13 @@ export default function HomePage() {
               <Card sx={{ bgcolor: 'rgba(255,255,255,0.08)', backdropFilter: 'blur(18px)', border: '1px solid rgba(255,255,255,0.16)', color: '#fff', p: 1 }}>
                 <CardContent>
                   <Stack direction="row" spacing={1.5} sx={{ mb: 2, alignItems: 'center' }}>
-                    <Avatar sx={{ bgcolor: '#7C3AED' }}><BoltIcon /></Avatar>
+                    <Avatar sx={{ bgcolor: '#047857' }}><BoltIcon /></Avatar>
                     <Box>
                       <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>Vente flash du jour</Typography>
                       <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.65)' }}>Honda CB500F · Toamasina</Typography>
                     </Box>
                     <Box sx={{ flexGrow: 1 }} />
-                    <Chip label="-12%" size="small" sx={{ bgcolor: '#7C3AED', color: '#fff', fontWeight: 800 }} />
+                    <Chip label="-12%" size="small" sx={{ bgcolor: '#047857', color: '#fff', fontWeight: 800 }} />
                   </Stack>
                   <Box sx={{ borderRadius: 3, overflow: 'hidden', mb: 2 }}>
                     <img src={FEATURED[1].img} alt="moto" style={{ height: 220, width: '100%', objectFit: 'cover' }} />
@@ -273,10 +273,10 @@ export default function HomePage() {
                     alignItems: 'center',
                     cursor: 'pointer',
                     transition: 'all .22s ease',
-                    '&:hover': { transform: 'translateY(-4px)', borderColor: 'secondary.main', boxShadow: '0 16px 40px -12px rgba(124,58,237,0.35)' },
+                    '&:hover': { transform: 'translateY(-4px)', borderColor: 'secondary.main', boxShadow: '0 16px 40px -12px rgba(4,120,87,0.35)' },
                   }}
                 >
-                  <Avatar sx={{ width: 60, height: 60, background: 'linear-gradient(135deg,#EDE9FE,#DDD6FE)', color: '#6D28D9' }}>
+                  <Avatar sx={{ width: 60, height: 60, background: 'linear-gradient(135deg,#D1FAE5,#A7F3D0)', color: '#065F46' }}>
                     {u.icon}
                   </Avatar>
                   <Box>
@@ -326,13 +326,13 @@ export default function HomePage() {
                     transition: 'all .2s ease',
                     '&:hover': {
                       borderColor: 'secondary.main',
-                      boxShadow: '0 10px 28px -12px rgba(124,58,237,0.4)',
+                      boxShadow: '0 10px 28px -12px rgba(4,120,87,0.4)',
                       '& .style-arrow': { opacity: 1, transform: 'translateX(0)' },
                       '& .style-icon': { bgcolor: 'secondary.main', color: '#fff' },
                     },
                   }}
                 >
-                  <Avatar className="style-icon" sx={{ width: 44, height: 44, bgcolor: 'rgba(124,58,237,0.1)', color: 'secondary.main', transition: 'all .2s ease' }}>
+                  <Avatar className="style-icon" sx={{ width: 44, height: 44, bgcolor: 'rgba(4,120,87,0.1)', color: 'secondary.main', transition: 'all .2s ease' }}>
                     {c.icon}
                   </Avatar>
                   <Box sx={{ flexGrow: 1, minWidth: 0 }}>
@@ -393,7 +393,7 @@ export default function HomePage() {
       </Container>
 
       {/* ============ POURQUOI ============ */}
-      <Box sx={{ mt: 9, py: 8, bgcolor: isDark ? 'rgba(139,92,246,0.05)' : '#fff', borderY: '1px solid', borderColor: 'divider' }}>
+      <Box sx={{ mt: 9, py: 8, bgcolor: isDark ? 'rgba(16,185,129,0.05)' : '#fff', borderY: '1px solid', borderColor: 'divider' }}>
         <Container maxWidth="xl">
           <Typography variant="h4" sx={{ fontWeight: 800, textAlign: 'center' }}>Pourquoi MotoMarket ?</Typography>
           <Typography variant="body1" color="text.secondary" sx={{ mt: 1, mb: 5, textAlign: 'center' }}>
@@ -408,7 +408,7 @@ export default function HomePage() {
               <Grid key={f.title} size={{ xs: 12, md: 4 }}>
                 <Card sx={{ p: 1.5, height: '100%' }}>
                   <CardContent>
-                    <Avatar sx={{ mb: 2, width: 52, height: 52, background: 'linear-gradient(135deg,#7C3AED,#4F46E5)', color: '#fff' }}>
+                    <Avatar sx={{ mb: 2, width: 52, height: 52, background: 'linear-gradient(135deg,#047857,#0F766E)', color: '#fff' }}>
                       {f.icon}
                     </Avatar>
                     <Typography variant="h6" sx={{ fontWeight: 800 }} gutterBottom>{f.title}</Typography>
@@ -428,15 +428,15 @@ export default function HomePage() {
             borderRadius: 4,
             overflow: 'hidden',
             position: 'relative',
-            background: 'linear-gradient(120deg, #0F172A 0%, #2E1065 55%, #5B21B6 100%)',
+            background: 'linear-gradient(120deg, #0F172A 0%, #022C22 55%, #065F46 100%)',
             color: '#fff',
             p: { xs: 4, md: 7 },
           }}
         >
-          <Box sx={{ position: 'absolute', inset: 0, background: 'radial-gradient(500px 260px at 85% 20%, rgba(167,139,250,0.4), transparent)', pointerEvents: 'none' }} />
+          <Box sx={{ position: 'absolute', inset: 0, background: 'radial-gradient(500px 260px at 85% 20%, rgba(52,211,153,0.4), transparent)', pointerEvents: 'none' }} />
           <Grid container spacing={4} sx={{ position: 'relative', alignItems: 'center' }}>
             <Grid size={{ xs: 12, md: 7 }}>
-              <Chip label="Offre vendeurs Pro" size="small" sx={{ mb: 2, bgcolor: 'rgba(255,255,255,0.12)', color: '#DDD6FE', border: '1px solid rgba(255,255,255,0.2)' }} />
+              <Chip label="Offre vendeurs Pro" size="small" sx={{ mb: 2, bgcolor: 'rgba(255,255,255,0.12)', color: '#A7F3D0', border: '1px solid rgba(255,255,255,0.2)' }} />
               <Typography variant="h3" sx={{ fontWeight: 800, fontSize: { xs: '1.8rem', md: '2.6rem' } }}>
                 Vendez moto, pièce ou accessoire en moins de 7 jours.
               </Typography>
@@ -461,7 +461,7 @@ export default function HomePage() {
                   ['0 Ar', 'pour votre première annonce'],
                 ].map(([v, l]) => (
                   <Box key={l} sx={{ display: 'flex', alignItems: 'center', gap: 2, py: 1.5, borderBottom: '1px solid rgba(255,255,255,0.1)', '&:last-child': { border: 0 } }}>
-                    <Typography variant="h4" sx={{ fontWeight: 800, color: '#C4B5FD', minWidth: 80 }}>{v}</Typography>
+                    <Typography variant="h4" sx={{ fontWeight: 800, color: '#A7F3D0', minWidth: 80 }}>{v}</Typography>
                     <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.8)' }}>{l}</Typography>
                   </Box>
                 ))}
