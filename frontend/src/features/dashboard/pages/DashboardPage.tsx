@@ -89,9 +89,9 @@ const DEMO_CAMPAIGNS = [
 
 const DEMO_VISITORS_WEEK = [420, 510, 480, 620, 710, 980, 860];
 const DEMO_SOURCES = [
-  { label: 'Réseaux sociaux', value: 38, color: '#047857' },
-  { label: 'Recherche Google', value: 32, color: '#0F766E' },
-  { label: 'Publicité', value: 18, color: '#34D399' },
+  { label: 'Réseaux sociaux', value: 38, color: '#1D4ED8' },
+  { label: 'Recherche Google', value: 32, color: '#1E40AF' },
+  { label: 'Publicité', value: 18, color: '#60A5FA' },
   { label: 'Direct', value: 12, color: '#CBD5E1' },
 ];
 
@@ -105,7 +105,7 @@ const fmtAr = (n: number) => `${new Intl.NumberFormat('fr-MG').format(Math.round
 const fmtNum = (n: number) => new Intl.NumberFormat('fr-FR').format(n);
 
 // ── Mini-graphiques SVG ───────────────────────────────────
-function Sparkline({ data, color = '#047857', width = 260, height = 64 }: { data: number[]; color?: string; width?: number; height?: number }) {
+function Sparkline({ data, color = '#1D4ED8', width = 260, height = 64 }: { data: number[]; color?: string; width?: number; height?: number }) {
   const max = Math.max(...data, 1);
   const min = Math.min(...data, 0);
   const px = (i: number) => (i / (data.length - 1)) * (width - 8) + 4;
@@ -269,7 +269,7 @@ export default function DashboardPage() {
   }
   if (o.unreadMessages > 0) {
     alerts.push({
-      icon: <MessageIcon />, color: '#047857',
+      icon: <MessageIcon />, color: '#1D4ED8',
       title: `${o.unreadMessages} message(s) sans réponse`,
       desc: 'Répondez vite : les vendeurs réactifs vendent 2× plus.',
       link: '/dashboard/messages', linkLabel: 'Répondre',
@@ -277,7 +277,7 @@ export default function DashboardPage() {
   }
   if (o.pausedListings > 0) {
     alerts.push({
-      icon: <EventIcon />, color: '#0F766E',
+      icon: <EventIcon />, color: '#1E40AF',
       title: `${o.pausedListings} annonce(s) en pause`,
       desc: 'Réactivez-les pour regagner en visibilité.',
       link: '/search', linkLabel: 'Voir',
@@ -325,7 +325,7 @@ export default function DashboardPage() {
             <Grid key={k.label} size={{ xs: 12, sm: 6, md: 3 }}>
               <Paper sx={{ p: 2.5, height: '100%' }}>
                 <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 1.5 }}>
-                  <Avatar sx={{ bgcolor: 'rgba(4,120,87,0.1)', color: 'secondary.main', width: 44, height: 44 }}>
+                  <Avatar sx={{ bgcolor: 'rgba(29,78,216,0.1)', color: 'secondary.main', width: 44, height: 44 }}>
                     {k.icon}
                   </Avatar>
                   <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 700 }}>{k.label}</Typography>
@@ -496,7 +496,7 @@ export default function DashboardPage() {
               <Stack spacing={2}>
                 {DEMO_SOCIAL.map((s) => (
                   <Box key={s.network} sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
-                    <Avatar sx={{ bgcolor: 'rgba(4,120,87,0.1)', color: 'secondary.main', width: 40, height: 40 }}>
+                    <Avatar sx={{ bgcolor: 'rgba(29,78,216,0.1)', color: 'secondary.main', width: 40, height: 40 }}>
                       <SocialIcon fontSize="small" />
                     </Avatar>
                     <Box>
@@ -599,14 +599,14 @@ export default function DashboardPage() {
             </Paper>
           </Grid>
           <Grid size={{ xs: 12, md: 3 }}>
-            <Paper sx={{ p: 3, height: '100%', background: 'linear-gradient(135deg,#1E293B,#065F46)', color: '#fff' }}>
+            <Paper sx={{ p: 3, height: '100%', background: 'linear-gradient(135deg,#1E293B,#1E3A8A)', color: '#fff' }}>
               <SectionTitle title="Stock" subtitle="" />
               <Stack spacing={1.5} sx={{ mt: 1 }}>
                 {[
-                  ['Disponibles', o.activeListings, '#34D399'],
-                  ['En pause', o.pausedListings, '#F59E0B'],
+                  ['Disponibles', o.activeListings, '#60A5FA'],
+                  ['En pause', o.pausedListings, '#D4AF37'],
                   ['Brouillons', o.draftListings, '#94A3B8'],
-                  ['Vendues', o.soldListings, '#34D399'],
+                  ['Vendues', o.soldListings, '#60A5FA'],
                 ].map(([label, value, color]) => (
                   <Box key={label as string}>
                     <Stack direction="row" sx={{ justifyContent: 'space-between', mb: 0.5 }}>

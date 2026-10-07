@@ -203,7 +203,7 @@ export default function RegisterPage() {
           position: 'relative',
           overflow: 'hidden',
           order: 2,
-          background: 'linear-gradient(140deg, #0F172A 0%, #022C22 55%, #065F46 100%)',
+          background: 'linear-gradient(140deg, #0F172A 0%, #172554 55%, #1E3A8A 100%)',
         }}
       >
         <Box sx={{ position: 'absolute', inset: 0, background: 'url(https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?q=80&w=1200&auto=format&fit=crop) center/cover', opacity: 0.25 }} />
@@ -220,7 +220,7 @@ export default function RegisterPage() {
           <Stack spacing={1.5} sx={{ mt: 4, maxWidth: 440 }}>
             {['Publication gratuite en 2 minutes', 'Badge vérifié et annonces mises en avant', 'Messagerie sécurisée sans spam'].map((t) => (
               <Stack key={t} direction="row" spacing={1.5} sx={{ alignItems: 'center', bgcolor: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 3, p: 1.5 }}>
-                <CheckIcon fontSize="small" sx={{ color: '#34D399' }} />
+                <CheckIcon fontSize="small" sx={{ color: '#60A5FA' }} />
                 <Typography variant="body2" sx={{ fontWeight: 600 }}>{t}</Typography>
               </Stack>
             ))}

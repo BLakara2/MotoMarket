@@ -37,8 +37,8 @@ export default function EmptyState({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #D1FAE5, #A7F3D0)',
-          color: '#065F46',
+          background: 'linear-gradient(135deg, #DBEAFE, #BFDBFE)',
+          color: '#1E3A8A',
           mb: 1,
         }}
       >

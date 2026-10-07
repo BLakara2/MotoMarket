@@ -161,7 +161,7 @@ export default function ProfilePage() {
             sx={{
               position: 'absolute',
               inset: 0,
-              background: 'linear-gradient(120deg, rgba(30,41,59,0.06) 0%, rgba(4,120,87,0.1) 100%)',
+              background: 'linear-gradient(120deg, rgba(30,41,59,0.06) 0%, rgba(29,78,216,0.1) 100%)',
               pointerEvents: 'none',
             }}
           />
@@ -254,7 +254,7 @@ export default function ProfilePage() {
             {/* Profil vendeur */}
             <Paper sx={{ p: 3, mt: 3 }}>
               <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 1 }}>
-                <Avatar sx={{ bgcolor: 'rgba(4,120,87,0.1)', color: 'secondary.main', width: 40, height: 40 }}>
+                <Avatar sx={{ bgcolor: 'rgba(29,78,216,0.1)', color: 'secondary.main', width: 40, height: 40 }}>
                   <StoreIcon fontSize="small" />
                 </Avatar>
                 <Typography variant="h6" sx={{ fontWeight: 800 }}>
@@ -310,7 +310,7 @@ export default function ProfilePage() {
               </Stack>
             </Paper>
 
-            <Paper sx={{ p: 3, mt: 3, background: 'linear-gradient(135deg,#1E293B,#065F46)', color: '#fff' }}>
+            <Paper sx={{ p: 3, mt: 3, background: 'linear-gradient(135deg,#1E293B,#1E3A8A)', color: '#fff' }}>
               <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>Passez au niveau Pro</Typography>
               <Typography variant="body2" sx={{ opacity: 0.75, mt: 0.5, mb: 2 }}>
                 Badge vérifié, annonces mises en avant et statistiques détaillées.

@@ -68,8 +68,8 @@ export default function ListingCard({ listing }: ListingCardProps) {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              background: 'linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%)',
-              color: '#065F46',
+              background: 'linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%)',
+              color: '#1E3A8A',
             }}
           >
             <TypeIcon type={listing.type} />

@@ -24,7 +24,7 @@ const componentOverrides: ThemeOptions['components'] = {
         textRendering: 'optimizeLegibility',
       },
       '::selection': {
-        backgroundColor: '#047857',
+        backgroundColor: '#1D4ED8',
         color: '#fff',
       },
     },
@@ -35,9 +35,9 @@ const componentOverrides: ThemeOptions['components'] = {
       {
         props: { variant: 'contained', color: 'primary' },
         style: {
-          background: 'linear-gradient(135deg, #1E293B 0%, #134E4A 100%)',
+          background: 'linear-gradient(135deg, #1E293B 0%, #1E3A8A 100%)',
           '&:hover': {
-            background: 'linear-gradient(135deg, #0F172A 0%, #115E59 100%)',
+            background: 'linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%)',
             transform: 'translateY(-1px)',
             boxShadow: '0 8px 24px rgba(30,41,59,0.35)',
           },
@@ -47,12 +47,12 @@ const componentOverrides: ThemeOptions['components'] = {
       {
         props: { variant: 'contained', color: 'secondary' },
         style: {
-          background: 'linear-gradient(135deg, #047857 0%, #0F766E 100%)',
+          background: 'linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%)',
           color: '#fff',
           '&:hover': {
-            background: 'linear-gradient(135deg, #065F46 0%, #115E59 100%)',
+            background: 'linear-gradient(135deg, #1E3A8A 0%, #1E3A8A 100%)',
             transform: 'translateY(-1px)',
-            boxShadow: '0 8px 24px rgba(4,120,87,0.42)',
+            boxShadow: '0 8px 24px rgba(29,78,216,0.42)',
           },
           transition: 'all .2s ease',
         },
@@ -148,15 +148,15 @@ export const lightTheme = createTheme({
       contrastText: '#ffffff',
     },
     secondary: {
-      main: '#047857',
-      light: '#34D399',
-      dark: '#065F46',
+      main: '#1D4ED8',
+      light: '#60A5FA',
+      dark: '#1E3A8A',
       contrastText: '#ffffff',
     },
     success: { main: '#0E9F6E' },
     warning: { main: '#D97706' },
     error: { main: '#E02424' },
-    info: { main: '#0F766E' },
+    info: { main: '#1E40AF' },
     background: {
       default: '#F4F4F8',
       paper: '#FFFFFF',
@@ -209,18 +209,18 @@ export const darkTheme = createTheme({
       contrastText: '#0F172A',
     },
     secondary: {
-      main: '#10B981',
-      light: '#A7F3D0',
-      dark: '#065F46',
-      contrastText: '#022C22',
+      main: '#3B82F6',
+      light: '#BFDBFE',
+      dark: '#1E3A8A',
+      contrastText: '#172554',
     },
     background: {
-      default: '#0C1210',
-      paper: '#151D19',
+      default: '#0C1526',
+      paper: '#152238',
     },
     text: {
-      primary: '#F0F5F2',
-      secondary: '#9AA8A0',
+      primary: '#F1F5F9',
+      secondary: '#94A3B8',
     },
     divider: 'rgba(255,255,255,0.08)',
   },

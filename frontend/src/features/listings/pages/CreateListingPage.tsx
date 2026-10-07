@@ -366,7 +366,7 @@ export default function CreateListingPage() {
   if (!isAuthenticated) {
     return (
       <Container maxWidth="sm" sx={{ py: 8, textAlign: 'center' }}>
-        <Avatar sx={{ mx: 'auto', mb: 2, width: 64, height: 64, background: 'linear-gradient(135deg,#047857,#0F766E)' }}>
+        <Avatar sx={{ mx: 'auto', mb: 2, width: 64, height: 64, background: 'linear-gradient(135deg,#1D4ED8,#1E40AF)' }}>
           <LoginIcon />
         </Avatar>
         <Typography variant="h5" sx={{ fontWeight: 800 }} gutterBottom>
@@ -517,13 +517,13 @@ export default function CreateListingPage() {
                   sx={{
                     border: '2px dashed',
                     borderColor: isDragging ? 'secondary.main' : 'divider',
-                    bgcolor: isDragging ? 'rgba(4,120,87,0.06)' : 'background.default',
+                    bgcolor: isDragging ? 'rgba(29,78,216,0.06)' : 'background.default',
                     borderRadius: 4,
                     p: { xs: 4, md: 6 },
                     textAlign: 'center',
                     cursor: 'pointer',
                     transition: 'all .2s ease',
-                    '&:hover': { borderColor: 'secondary.main', bgcolor: 'rgba(4,120,87,0.04)' },
+                    '&:hover': { borderColor: 'secondary.main', bgcolor: 'rgba(29,78,216,0.04)' },
                   }}
                 >
                   <Box
@@ -536,7 +536,7 @@ export default function CreateListingPage() {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      background: 'linear-gradient(135deg,#047857,#0F766E)',
+                      background: 'linear-gradient(135deg,#1D4ED8,#1E40AF)',
                       color: '#fff',
                     }}
                   >
@@ -559,8 +559,8 @@ export default function CreateListingPage() {
                             position: 'relative',
                             borderRadius: 3,
                             overflow: 'hidden',
-                            border: i === 0 ? '2.5px solid #047857' : '1px solid',
-                            borderColor: i === 0 ? '#047857' : 'divider',
+                            border: i === 0 ? '2.5px solid #1D4ED8' : '1px solid',
+                            borderColor: i === 0 ? '#1D4ED8' : 'divider',
                             aspectRatio: '4/3',
                           }}
                         >

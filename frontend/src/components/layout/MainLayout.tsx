@@ -61,8 +61,8 @@ function Logo({ compact = false }: { compact?: boolean }) {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #1E293B 0%, #065F46 55%, #047857 130%)',
-          boxShadow: '0 6px 18px rgba(6,78,59,0.35)',
+          background: 'linear-gradient(135deg, #1E293B 0%, #1E3A8A 55%, #1D4ED8 130%)',
+          boxShadow: '0 6px 18px rgba(30,58,138,0.35)',
           color: '#fff',
         }}
       >
@@ -73,7 +73,7 @@ function Logo({ compact = false }: { compact?: boolean }) {
           variant="h6"
           sx={{ fontWeight: 800, letterSpacing: '-0.02em', color: 'text.primary', fontSize: '1.15rem' }}
         >
-          Moto<span style={{ color: '#047857' }}>Market</span>
+          Moto<span style={{ color: '#1D4ED8' }}>Market</span>
         </Typography>
         {!compact && (
           <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, letterSpacing: '0.14em', fontSize: '0.62rem' }}>
@@ -200,7 +200,7 @@ export default function MainLayout() {
       {/* Bandeau promo */}
       <Box
         sx={{
-          background: 'linear-gradient(90deg, #0F172A 0%, #065F46 60%, #1E293B 100%)',
+          background: 'linear-gradient(90deg, #0F172A 0%, #1E3A8A 60%, #1E293B 100%)',
           color: '#fff',
           py: 0.7,
           textAlign: 'center',
@@ -247,13 +247,13 @@ export default function MainLayout() {
                       bgcolor: (t) =>
                         isActive(l.path)
                           ? t.palette.mode === 'light'
-                            ? 'rgba(4,120,87,0.1)'
-                            : 'rgba(16,185,129,0.16)'
+                            ? 'rgba(29,78,216,0.1)'
+                            : 'rgba(59,130,246,0.16)'
                           : 'transparent',
                       borderRadius: 3,
                       '&:hover': {
                         bgcolor: (t) =>
-                          t.palette.mode === 'light' ? 'rgba(4,120,87,0.1)' : 'rgba(255,255,255,0.08)',
+                          t.palette.mode === 'light' ? 'rgba(29,78,216,0.1)' : 'rgba(255,255,255,0.08)',
                       },
                     }}
                   >
@@ -375,7 +375,7 @@ export default function MainLayout() {
           sx={{
             position: 'absolute',
             inset: 0,
-            background: 'radial-gradient(600px 300px at 15% 0%, rgba(16,185,129,0.28), transparent), radial-gradient(600px 300px at 90% 20%, rgba(15,118,110,0.22), transparent)',
+            background: 'radial-gradient(600px 300px at 15% 0%, rgba(59,130,246,0.28), transparent), radial-gradient(600px 300px at 90% 20%, rgba(30,64,175,0.22), transparent)',
             pointerEvents: 'none',
           }}
         />
@@ -389,7 +389,7 @@ export default function MainLayout() {
           >
             <Box>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2, mb: 2 }}>
-                <Box sx={{ width: 42, height: 42, borderRadius: 3, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg,#0F766E,#047857)', color: '#fff' }}>
+                <Box sx={{ width: 42, height: 42, borderRadius: 3, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg,#1E40AF,#1D4ED8)', color: '#fff' }}>
                   <MotoIcon />
                 </Box>
                 <Box>
@@ -410,7 +410,7 @@ export default function MainLayout() {
               <Typography variant="subtitle2" sx={{ fontWeight: 800, mb: 2, opacity: 0.9 }}>EXPLORER</Typography>
               <Stack spacing={1}>
                 {[['Motos', '/search?type=MOTORCYCLE'], ['Pièces détachées', '/search?type=PART'], ['Accessoires', '/search?type=ACCESSORY'], ['Tout parcourir', '/search']].map(([label, to]) => (
-                  <Typography key={label} component={Link} to={to} variant="body2" sx={{ opacity: 0.7, '&:hover': { opacity: 1, color: '#A7F3D0' } }}>
+                  <Typography key={label} component={Link} to={to} variant="body2" sx={{ opacity: 0.7, '&:hover': { opacity: 1, color: '#BFDBFE' } }}>
                     {label}
                   </Typography>
                 ))}
@@ -420,7 +420,7 @@ export default function MainLayout() {
               <Typography variant="subtitle2" sx={{ fontWeight: 800, mb: 2, opacity: 0.9 }}>MON COMPTE</Typography>
               <Stack spacing={1}>
                 {[['Se connecter', '/login'], ["Créer un compte", '/register'], ['Messages', '/dashboard/messages'], ['Publier une annonce', PUBLISH_PATH]].map(([label, to]) => (
-                  <Typography key={label} component={Link} to={to} variant="body2" sx={{ opacity: 0.7, '&:hover': { opacity: 1, color: '#A7F3D0' } }}>
+                  <Typography key={label} component={Link} to={to} variant="body2" sx={{ opacity: 0.7, '&:hover': { opacity: 1, color: '#BFDBFE' } }}>
                     {label}
                   </Typography>
                 ))}
