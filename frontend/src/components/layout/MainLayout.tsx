@@ -295,7 +295,7 @@ export default function MainLayout() {
                     {user?.firstName?.[0]?.toUpperCase() || <PersonIcon fontSize="small" />}
                   </Avatar>
                 </IconButton>
-                <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={() => setAnchorEl(null)} slotProps={{ paper: { sx: { borderRadius: 4, minWidth: 220, mt: 1 } } }}>
+                <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={() => setAnchorEl(null)} slotProps={{ paper: { sx: { borderRadius: 4, minWidth: 220 } }, list: { sx: { py: 0 } } }}>
                   <Box sx={{ px: 2, py: 1.5 }}>
                     <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
                       {user?.firstName} {user?.lastName}
