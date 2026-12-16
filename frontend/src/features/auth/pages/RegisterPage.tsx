@@ -90,13 +90,13 @@ export default function RegisterPage() {
     <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1.1fr' }, minHeight: 'calc(100vh - 120px)' }}>
       {/* Formulaire */}
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', p: { xs: 3, md: 6 }, bgcolor: 'background.default', order: { xs: 2, md: 1 } }}>
-        <Paper sx={{ p: { xs: 3.5, md: 5 }, width: '100%', maxWidth: 560, borderRadius: 10, elevation: 1 }}>
+        <Paper sx={{ p: { xs: 3.5, md: 5 }, width: '100%', maxWidth: 560, borderRadius: 0, elevation: 1 }}>
           <Typography variant="h4" sx={{ fontWeight: 800 }}>Créer un compte</Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, mb: 3 }}>
             Gratuit, en moins d'une minute. Publiez votre première annonce aujourd'hui.
           </Typography>
 
-          {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 6 }}>{error}</Alert>}
+          {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 2 }}>{error}</Alert>}
 
           <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
             <Grid container spacing={2}>
@@ -108,7 +108,7 @@ export default function RegisterPage() {
                   error={!!errors.firstName}
                   helperText={errors.firstName?.message}
                   slotProps={{ input: { startAdornment: <InputAdornment position="start"><PersonIcon fontSize="small" color="action" /></InputAdornment> } }}
-                  sx={{ '& .MuiOutlinedInput-root': { borderRadius: 6 } }}
+                  sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
                 />
               </Grid>
               <Grid size={{ xs: 6 }}>
@@ -118,7 +118,7 @@ export default function RegisterPage() {
                   fullWidth
                   error={!!errors.lastName}
                   helperText={errors.lastName?.message}
-                  sx={{ '& .MuiOutlinedInput-root': { borderRadius: 6 } }}
+                  sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
                 />
               </Grid>
             </Grid>
@@ -131,7 +131,7 @@ export default function RegisterPage() {
               helperText={errors.email?.message}
               autoComplete="email"
               slotProps={{ input: { startAdornment: <InputAdornment position="start"><EmailIcon fontSize="small" color="action" /></InputAdornment> } }}
-              sx={{ '& .MuiOutlinedInput-root': { borderRadius: 6 } }}
+              sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
             />
             <TextField
               {...register('phone')}
@@ -142,7 +142,7 @@ export default function RegisterPage() {
               error={!!errors.phone}
               helperText={errors.phone?.message}
               slotProps={{ input: { startAdornment: <InputAdornment position="start"><PhoneIcon fontSize="small" color="action" /></InputAdornment> } }}
-              sx={{ '& .MuiOutlinedInput-root': { borderRadius: 6 } }}
+              sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
             />
             <TextField
               {...register('password')}
@@ -154,14 +154,14 @@ export default function RegisterPage() {
               helperText={errors.password?.message || '8 caractères min, avec majuscule et chiffre de préférence'}
               autoComplete="new-password"
               slotProps={{ input: { startAdornment: <InputAdornment position="start"><LockIcon fontSize="small" color="action" /></InputAdornment> } }}
-              sx={{ '& .MuiOutlinedInput-root': { borderRadius: 6 } }}
+              sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
             />
             {pw && (
               <Box sx={{ mt: 1 }}>
                 <LinearProgress
                   variant="determinate"
                   value={strength}
-                  sx={{ height: 6, borderRadius: 999, bgcolor: 'divider', '& .MuiLinearProgress-bar': { borderRadius: 999, bgcolor: strength < 50 ? 'error.main' : strength < 80 ? 'warning.main' : 'success.main' } }}
+                  sx={{ height: 6, borderRadius: 2, bgcolor: 'divider', '& .MuiLinearProgress-bar': { borderRadius: 2, bgcolor: strength < 50 ? 'error.main' : strength < 80 ? 'warning.main' : 'success.main' } }}
                 />
                 <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>
                   Force du mot de passe : {strength < 50 ? 'faible' : strength < 80 ? 'moyen' : 'fort'}
@@ -177,9 +177,9 @@ export default function RegisterPage() {
               error={!!errors.confirmPassword}
               helperText={errors.confirmPassword?.message}
               autoComplete="new-password"
-              sx={{ '& .MuiOutlinedInput-root': { borderRadius: 6 } }}
+              sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
             />
-            <Button type="submit" variant="contained" color="secondary" fullWidth size="large" disabled={isLoading} sx={{ mt: 3, borderRadius: 6 }}>
+            <Button type="submit" variant="contained" color="secondary" fullWidth size="large" disabled={isLoading} sx={{ mt: 3, borderRadius: 2 }}>
               {isLoading ? 'Création…' : 'Créer mon compte'}
             </Button>
             <Typography variant="caption" color="text.secondary" sx={{ display: 'block', textAlign: 'center', mt: 1.5 }}>
@@ -209,13 +209,13 @@ export default function RegisterPage() {
           position: 'relative',
           overflow: 'hidden',
           order: 2,
-          background: 'linear-gradient(140deg, #0F172A 0%, #172554 55%, #1E3A8A 100%)',
+          background: '#0F172A',
         }}
       >
         <Box sx={{ position: 'absolute', inset: 0, background: 'url(https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?q=80&w=1200&auto=format&fit=crop) center/cover', opacity: 0.25 }} />
         <Box sx={{ position: 'relative' }}>
           <Stack direction="row" spacing={1.5} sx={{ mb: 4, alignItems: 'center' }}>
-            <Box sx={{ width: 44, height: 44, borderRadius: 8, bgcolor: 'rgba(255,255,255,0.14)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(255,255,255,0.2)' }}>
+            <Box sx={{ width: 44, height: 44, borderRadius: 2, bgcolor: 'rgba(255,255,255,0.14)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(255,255,255,0.2)' }}>
               <MotoIcon />
             </Box>
             <Typography variant="h6" sx={{ fontWeight: 800 }}>Rejoignez 25 000 motards</Typography>
@@ -225,7 +225,7 @@ export default function RegisterPage() {
           </Typography>
           <Stack spacing={1} sx={{ mt: 4, maxWidth: 440 }}>
             {['Publication gratuite en 2 minutes', 'Badge vérifié et annonces mises en avant', 'Messagerie sécurisée sans spam'].map((t) => (
-              <Stack key={t} direction="row" spacing={1.5} sx={{ alignItems: 'center', bgcolor: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 6, p: 1.5 }}>
+              <Stack key={t} direction="row" spacing={1.5} sx={{ alignItems: 'center', py: 0.5 }}>
                 <CheckIcon fontSize="small" sx={{ color: '#60A5FA' }} />
                 <Typography variant="body2" sx={{ fontWeight: 600 }}>{t}</Typography>
               </Stack>

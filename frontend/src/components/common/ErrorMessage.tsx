@@ -17,7 +17,7 @@ export default function ErrorMessage({
           sx={{
             width: 88,
             height: 88,
-            borderRadius: '14px',
+            borderRadius: 2,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

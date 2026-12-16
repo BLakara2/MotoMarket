@@ -43,12 +43,9 @@ export default function ListingCard({ listing }: ListingCardProps) {
         flexDirection: 'column',
         overflow: 'hidden',
         textDecoration: 'none',
-        borderRadius: 8,
-        transition: 'transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease',
+        transition: 'border-color 180ms ease',
         '&:hover': {
-          transform: 'translateY(-6px)',
-          boxShadow: '0 20px 40px -12px rgba(23,24,43,0.25)',
-          '& .listing-img': { transform: 'scale(1.05)' },
+          '& .listing-img': { transform: 'scale(1.03)' },
         },
       }}
     >
@@ -69,7 +66,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              background: 'linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%)',
+              background: '#DBEAFE',
               color: '#1E3A8A',
             }}
           >
@@ -85,12 +82,12 @@ export default function ListingCard({ listing }: ListingCardProps) {
           }}
         />
         <Stack direction="row" spacing={0.75} sx={{ position: 'absolute', top: 10, left: 10 }}>
-          <Chip label={getTypeLabel(listing.type)} color="secondary" size="small" sx={{ fontWeight: 800, height: 22, borderRadius: 4 }} />
+          <Chip label={getTypeLabel(listing.type)} color="secondary" size="small" sx={{ fontWeight: 800, height: 22, borderRadius: 2 }} />
           {isMoto && listing.year && (
             <Chip
               label={`${listing.year}`}
               size="small"
-              sx={{ bgcolor: 'rgba(15,23,42,0.75)', color: '#fff', fontWeight: 800, backdropFilter: 'blur(6px)', height: 22, borderRadius: 4 }}
+              sx={{ bgcolor: 'rgba(15,23,42,0.85)', color: '#fff', fontWeight: 800, height: 22, borderRadius: 2 }}
             />
           )}
         </Stack>
@@ -98,7 +95,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
           <Chip
             label="Sponsorisé"
             size="small"
-            sx={{ position: 'absolute', top: 40, left: 10, bgcolor: '#0F172A', color: '#fff', fontWeight: 800, height: 22, borderRadius: 4 }}
+            sx={{ position: 'absolute', top: 40, left: 10, bgcolor: '#0F172A', color: '#fff', fontWeight: 800, height: 22, borderRadius: 2 }}
           />
         )}
         <IconButton
@@ -107,10 +104,9 @@ export default function ListingCard({ listing }: ListingCardProps) {
             position: 'absolute',
             top: 8,
             right: 8,
-            bgcolor: 'rgba(255,255,255,0.9)',
-            backdropFilter: 'blur(6px)',
+            bgcolor: 'rgba(255,255,255,0.95)',
             '&:hover': { bgcolor: '#fff', color: 'secondary.main' },
-            boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+            boxShadow: '0 1px 4px rgba(0,0,0,0.12)',
           }}
           size="small"
           aria-label="favori"
@@ -129,7 +125,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
             fontSize: '0.85rem',
             px: 0.75,
             py: 0.25,
-            borderRadius: 6,
+            borderRadius: 2,
             boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
           }}
         />
@@ -183,13 +179,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
         </Box>
 
         <Stack direction="row" spacing={0.75} sx={{ mt: 1 }}>
-          <Chip label={listing.condition} size="small" variant="outlined" sx={{ fontWeight: 700, height: 22, borderRadius: 4 }} />
-          {listing.seller.isVerifiedSeller && (
-            <Chip label="Vérifié" size="small" color="success" variant="outlined" sx={{ fontWeight: 700, height: 22, borderRadius: 4 }} />
-          )}
-          {listing.seller.sellerType === 'PROFESSIONAL' && (
-            <Chip label="Pro" size="small" color="secondary" variant="outlined" sx={{ fontWeight: 700, height: 22, borderRadius: 4 }} />
-          )}
+          <Chip label={listing.condition} size="small" variant="outlined" sx={{ fontWeight: 700, height: 22, borderRadius: 2 }} />
         </Stack>
       </CardContent>
     </Card>

@@ -156,16 +156,8 @@ export default function ProfilePage() {
     <Box sx={{ bgcolor: 'background.default', minHeight: '80vh', py: { xs: 3, md: 5 } }}>
       <Container maxWidth="lg">
         {/* En-tête */}
-        <Paper sx={{ p: { xs: 2.5, md: 4 }, mb: 3, borderRadius: 10, elevation: 1, position: 'relative', overflow: 'hidden' }}>
-          <Box
-            sx={{
-              position: 'absolute',
-              inset: 0,
-              background: 'linear-gradient(120deg, rgba(30,41,59,0.06) 0%, rgba(29,78,216,0.1) 100%)',
-              pointerEvents: 'none',
-            }}
-          />
-          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} sx={{ position: 'relative', alignItems: { sm: 'center' } }}>
+        <Paper sx={{ p: { xs: 2.5, md: 4 }, mb: 3, elevation: 1 }}>
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} sx={{ alignItems: { sm: 'center' } }}>
             <Avatar sx={{ width: 96, height: 96, fontSize: '2rem', bgcolor: 'secondary.main', fontWeight: 800 }}>
               {profile.firstName?.[0]?.toUpperCase()}{profile.lastName?.[0]?.toUpperCase()}
             </Avatar>
@@ -181,21 +173,21 @@ export default function ProfilePage() {
                 {profile.sellerProfile?.city ? ` · ${profile.sellerProfile.city}` : ''}
               </Typography>
               <Stack direction="row" spacing={0.75} sx={{ mt: 1.5, flexWrap: 'wrap' }}>
-                {profile.isVerifiedSeller && <Chip label="Vendeur vérifié" size="small" color="success" sx={{ height: 22, borderRadius: 4 }} />}
-                {isPro && <Chip label={profile.role === 'ADMIN' ? 'Admin' : 'Pro'} size="small" color="secondary" sx={{ height: 22, borderRadius: 4 }} />}
-                {!profile.isEmailVerified && <Chip label="Email non vérifié" size="small" variant="outlined" color="warning" sx={{ height: 22, borderRadius: 4 }} />}
+                {profile.isVerifiedSeller && <Chip label="Vendeur vérifié" size="small" color="success" sx={{ height: 22, borderRadius: 2 }} />}
+                {isPro && <Chip label={profile.role === 'ADMIN' ? 'Admin' : 'Pro'} size="small" color="secondary" sx={{ height: 22, borderRadius: 2 }} />}
+                {!profile.isEmailVerified && <Chip label="Email non vérifié" size="small" variant="outlined" color="warning" sx={{ height: 22, borderRadius: 2 }} />}
               </Stack>
             </Box>
             {!editing ? (
-              <Button variant="outlined" startIcon={<EditIcon />} onClick={startEdit} sx={{ flexShrink: 0, borderRadius: 6 }}>
+              <Button variant="outlined" startIcon={<EditIcon />} onClick={startEdit} sx={{ flexShrink: 0, borderRadius: 2 }}>
                 Modifier
               </Button>
             ) : (
               <Stack direction="row" spacing={1} sx={{ flexShrink: 0 }}>
-                <Button variant="outlined" startIcon={<CancelIcon />} onClick={() => setEditing(false)} disabled={saving} sx={{ borderRadius: 6 }}>
+                <Button variant="outlined" startIcon={<CancelIcon />} onClick={() => setEditing(false)} disabled={saving} sx={{ borderRadius: 2 }}>
                   Annuler
                 </Button>
-                <Button variant="contained" color="secondary" startIcon={<SaveIcon />} onClick={handleSave} disabled={saving} sx={{ borderRadius: 6 }}>
+                <Button variant="contained" color="secondary" startIcon={<SaveIcon />} onClick={handleSave} disabled={saving} sx={{ borderRadius: 2 }}>
                   {saving ? 'Enregistrement…' : 'Enregistrer'}
                 </Button>
               </Stack>
@@ -203,13 +195,13 @@ export default function ProfilePage() {
           </Stack>
         </Paper>
 
-        {saveError && <Alert severity="error" sx={{ mb: 3, borderRadius: 6 }}>{saveError}</Alert>}
-        {saved && <Alert severity="success" sx={{ mb: 3, borderRadius: 6 }}>Profil mis à jour.</Alert>}
+        {saveError && <Alert severity="error" sx={{ mb: 3, borderRadius: 2 }}>{saveError}</Alert>}
+        {saved && <Alert severity="success" sx={{ mb: 3, borderRadius: 2 }}>Profil mis à jour.</Alert>}
 
         <Grid container spacing={3}>
           {/* Infos personnelles */}
           <Grid size={{ xs: 12, md: 7 }}>
-            <Paper sx={{ p: 3, borderRadius: 10, elevation: 1 }}>
+            <Paper sx={{ p: 3, borderRadius: 0, elevation: 1 }}>
               <Typography variant="h6" sx={{ fontWeight: 800 }} gutterBottom>
                 Informations personnelles
               </Typography>
@@ -236,23 +228,23 @@ export default function ProfilePage() {
               ) : (
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <TextField label="Prénom" fullWidth value={draft.firstName} onChange={(e) => setDraft({ ...draft, firstName: e.target.value })} sx={{ '& .MuiOutlinedInput-root': { borderRadius: 6 } }} />
+                    <TextField label="Prénom" fullWidth value={draft.firstName} onChange={(e) => setDraft({ ...draft, firstName: e.target.value })} sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }} />
                   </Grid>
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <TextField label="Nom" fullWidth value={draft.lastName} onChange={(e) => setDraft({ ...draft, lastName: e.target.value })} sx={{ '& .MuiOutlinedInput-root': { borderRadius: 6 } }} />
+                    <TextField label="Nom" fullWidth value={draft.lastName} onChange={(e) => setDraft({ ...draft, lastName: e.target.value })} sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }} />
                   </Grid>
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <TextField label="Téléphone" fullWidth value={draft.phone} onChange={(e) => setDraft({ ...draft, phone: e.target.value })} placeholder="+261 …" sx={{ '& .MuiOutlinedInput-root': { borderRadius: 6 } }} />
+                    <TextField label="Téléphone" fullWidth value={draft.phone} onChange={(e) => setDraft({ ...draft, phone: e.target.value })} placeholder="+261 …" sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }} />
                   </Grid>
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <TextField label="Email (non modifiable)" fullWidth value={profile.email} disabled sx={{ '& .MuiOutlinedInput-root': { borderRadius: 6 } }} />
+                    <TextField label="Email (non modifiable)" fullWidth value={profile.email} disabled sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }} />
                   </Grid>
                 </Grid>
               )}
             </Paper>
 
             {/* Profil vendeur */}
-            <Paper sx={{ p: 3, mt: 3, borderRadius: 10, elevation: 1 }}>
+            <Paper sx={{ p: 3, mt: 3, borderRadius: 0, elevation: 1 }}>
               <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 1 }}>
                 <Avatar sx={{ bgcolor: 'rgba(29,78,216,0.1)', color: 'secondary.main', width: 40, height: 40 }}>
                   <StoreIcon fontSize="small" />
@@ -274,16 +266,16 @@ export default function ProfilePage() {
               ) : (
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <TextField label="Ville" fullWidth value={draft.city} onChange={(e) => setDraft({ ...draft, city: e.target.value })} sx={{ '& .MuiOutlinedInput-root': { borderRadius: 6 } }} />
+                    <TextField label="Ville" fullWidth value={draft.city} onChange={(e) => setDraft({ ...draft, city: e.target.value })} sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }} />
                   </Grid>
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <TextField label="Quartier" fullWidth value={draft.district} onChange={(e) => setDraft({ ...draft, district: e.target.value })} sx={{ '& .MuiOutlinedInput-root': { borderRadius: 6 } }} />
+                    <TextField label="Quartier" fullWidth value={draft.district} onChange={(e) => setDraft({ ...draft, district: e.target.value })} sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }} />
                   </Grid>
                   <Grid size={{ xs: 12 }}>
-                    <TextField label="Nom commercial (optionnel)" fullWidth value={draft.businessName} onChange={(e) => setDraft({ ...draft, businessName: e.target.value })} sx={{ '& .MuiOutlinedInput-root': { borderRadius: 6 } }} />
+                    <TextField label="Nom commercial (optionnel)" fullWidth value={draft.businessName} onChange={(e) => setDraft({ ...draft, businessName: e.target.value })} sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }} />
                   </Grid>
                   <Grid size={{ xs: 12 }}>
-                    <TextField label="Description" multiline rows={3} fullWidth value={draft.description} onChange={(e) => setDraft({ ...draft, description: e.target.value })} placeholder="Présentez-vous en quelques mots…" sx={{ '& .MuiOutlinedInput-root': { borderRadius: 6 } }} />
+                    <TextField label="Description" multiline rows={3} fullWidth value={draft.description} onChange={(e) => setDraft({ ...draft, description: e.target.value })} placeholder="Présentez-vous en quelques mots…" sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }} />
                   </Grid>
                 </Grid>
               )}
@@ -292,30 +284,30 @@ export default function ProfilePage() {
 
           {/* Raccourcis */}
           <Grid size={{ xs: 12, md: 5 }}>
-            <Paper sx={{ p: 3, borderRadius: 10, elevation: 1 }}>
+            <Paper sx={{ p: 3, borderRadius: 0, elevation: 1 }}>
               <Typography variant="h6" sx={{ fontWeight: 800 }} gutterBottom>
                 Mon activité
               </Typography>
               <Divider sx={{ mb: 2 }} />
               <Stack spacing={1}>
-                <Button variant="outlined" fullWidth startIcon={<DashboardIcon />} component={Link} to="/dashboard" sx={{ justifyContent: 'flex-start', py: 1, borderRadius: 6 }}>
+                <Button variant="outlined" fullWidth startIcon={<DashboardIcon />} component={Link} to="/dashboard" sx={{ justifyContent: 'flex-start', py: 1, borderRadius: 2 }}>
                   Tableau de bord vendeur
                 </Button>
-                <Button variant="outlined" fullWidth startIcon={<AddIcon />} component={Link} to="/dashboard/listings/new" sx={{ justifyContent: 'flex-start', py: 1, borderRadius: 6 }}>
+                <Button variant="outlined" fullWidth startIcon={<AddIcon />} component={Link} to="/dashboard/listings/new" sx={{ justifyContent: 'flex-start', py: 1, borderRadius: 2 }}>
                   Publier une annonce
                 </Button>
-                <Button variant="outlined" fullWidth startIcon={<FavoriteIcon />} component={Link} to="/dashboard/favorites" sx={{ justifyContent: 'flex-start', py: 1, borderRadius: 6 }}>
+                <Button variant="outlined" fullWidth startIcon={<FavoriteIcon />} component={Link} to="/dashboard/favorites" sx={{ justifyContent: 'flex-start', py: 1, borderRadius: 2 }}>
                   Mes favoris
                 </Button>
               </Stack>
             </Paper>
 
-            <Paper sx={{ p: 3, mt: 3, borderRadius: 10, background: 'linear-gradient(135deg,#1E293B,#1E3A8A)', color: '#fff' }}>
+            <Paper sx={{ p: 3, mt: 3, background: '#0F172A', color: '#fff' }}>
               <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>Passez au niveau Pro</Typography>
               <Typography variant="body2" sx={{ opacity: 0.75, mt: 0.5, mb: 2 }}>
                 Badge vérifié, annonces mises en avant et statistiques détaillées.
               </Typography>
-              <Button variant="contained" color="secondary" fullWidth sx={{ borderRadius: 6 }}>
+              <Button variant="contained" color="secondary" fullWidth sx={{ borderRadius: 2 }}>
                 Découvrir Pro
               </Button>
             </Paper>

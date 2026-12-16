@@ -49,13 +49,8 @@ const componentOverrides: ThemeOptions['components'] = {
         style: {
           background: '#0F172A',
           color: '#fff',
-          '&:hover': {
-            background: '#1E293B',
-            transform: 'translateY(-1px)',
-            boxShadow: '0 8px 24px rgba(15,23,42,0.35)',
-          },
-          '&:active': { transform: 'translateY(0)' },
-          transition: 'all 150ms ease',
+          '&:hover': { background: '#1E293B' },
+          transition: 'background-color 150ms ease',
         },
       },
       {
@@ -63,13 +58,8 @@ const componentOverrides: ThemeOptions['components'] = {
         style: {
           background: '#1D4ED8',
           color: '#fff',
-          '&:hover': {
-            background: '#1E3A8A',
-            transform: 'translateY(-1px)',
-            boxShadow: '0 8px 24px rgba(29,78,216,0.4)',
-          },
-          '&:active': { transform: 'translateY(0)' },
-          transition: 'all 150ms ease',
+          '&:hover': { background: '#1E3A8A' },
+          transition: 'background-color 150ms ease',
         },
       },
       {
@@ -88,7 +78,7 @@ const componentOverrides: ThemeOptions['components'] = {
       root: {
         textTransform: 'none',
         fontWeight: 700,
-        borderRadius: 6,
+        borderRadius: 2,
         paddingLeft: 20,
         paddingRight: 20,
         minHeight: 44,
@@ -98,8 +88,8 @@ const componentOverrides: ThemeOptions['components'] = {
         borderWidth: 1.5,
         '&:hover': { borderWidth: 1.5 },
       },
-      sizeLarge: { minHeight: 52, borderRadius: 8, fontSize: '1rem', paddingLeft: 28, paddingRight: 28 },
-      sizeSmall: { minHeight: 36, borderRadius: 4, fontSize: '0.875rem', paddingLeft: 14, paddingRight: 14 },
+      sizeLarge: { minHeight: 52, borderRadius: 2, fontSize: '1rem', paddingLeft: 28, paddingRight: 28 },
+      sizeSmall: { minHeight: 36, borderRadius: 2, fontSize: '0.875rem', paddingLeft: 14, paddingRight: 14 },
       startIcon: { marginRight: 6 },
       endIcon: { marginLeft: 6 },
     },
@@ -107,39 +97,38 @@ const componentOverrides: ThemeOptions['components'] = {
   MuiCard: {
     styleOverrides: {
       root: {
-        borderRadius: 8,
-        border: '1px solid rgba(23,24,43,0.06)',
-        boxShadow: '0 1px 2px rgba(23,24,43,0.04), 0 4px 12px -4px rgba(23,24,43,0.08)',
-        transition: 'transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease',
+        borderRadius: 0,
+        border: '1px solid rgba(23,24,43,0.08)',
+        boxShadow: 'none',
+        transition: 'border-color 180ms ease',
         '&:hover': {
-          boxShadow: '0 8px 28px -8px rgba(23,24,43,0.15), 0 2px 6px rgba(23,24,43,0.06)',
-          borderColor: 'rgba(29,78,216,0.25)',
+          borderColor: 'rgba(23,24,43,0.18)',
         },
       },
     },
   },
   MuiPaper: {
     styleOverrides: {
-      root: { borderRadius: 8 },
-      rounded: { borderRadius: 8 },
+      root: { borderRadius: 0 },
+      rounded: { borderRadius: 0 },
       elevation1: {
-        boxShadow: '0 1px 2px rgba(23,24,43,0.04), 0 8px 24px -8px rgba(23,24,43,0.12)',
+        boxShadow: '0 1px 2px rgba(23,24,43,0.05)',
       },
       elevation2: {
-        boxShadow: '0 2px 6px rgba(23,24,43,0.05), 0 12px 32px -8px rgba(23,24,43,0.15)',
+        boxShadow: '0 2px 4px rgba(23,24,43,0.06)',
       },
       elevation3: {
-        boxShadow: '0 4px 12px rgba(23,24,43,0.06), 0 20px 40px -12px rgba(23,24,43,0.18)',
+        boxShadow: '0 3px 6px rgba(23,24,43,0.07)',
       },
     },
   },
   MuiChip: {
     styleOverrides: {
-      root: { fontWeight: 700, borderRadius: 6, height: 28 },
-      sizeSmall: { height: 22, borderRadius: 4, fontSize: '0.75rem' },
-      sizeMedium: { height: 32, borderRadius: 6, fontSize: '0.8125rem' },
+      root: { fontWeight: 700, borderRadius: 2, height: 28 },
+      sizeSmall: { height: 22, borderRadius: 2, fontSize: '0.75rem' },
+      sizeMedium: { height: 32, borderRadius: 2, fontSize: '0.8125rem' },
       outlined: { borderWidth: 1.5 },
-      filled: { borderRadius: 6 },
+      filled: { borderRadius: 2 },
       clickable: { '&:hover': { backgroundColor: 'rgba(29,78,216,0.12)' } },
       label: { letterSpacing: '0.01em' },
     },
@@ -149,7 +138,7 @@ const componentOverrides: ThemeOptions['components'] = {
     styleOverrides: {
       root: {
         '& .MuiOutlinedInput-root': {
-          borderRadius: 6,
+          borderRadius: 2,
           backgroundColor: '#fff',
           transition: 'all 150ms ease',
           '&:hover': { backgroundColor: '#F8FAFC' },
@@ -161,7 +150,7 @@ const componentOverrides: ThemeOptions['components'] = {
   },
   MuiInputBase: {
     styleOverrides: {
-      root: { borderRadius: 6 },
+      root: { borderRadius: 2 },
       input: { padding: '10.5px 14px' },
     },
   },
@@ -180,18 +169,23 @@ const componentOverrides: ThemeOptions['components'] = {
   },
   MuiDrawer: {
     styleOverrides: {
-      paper: { borderRadius: '0 8px 8px 0', border: 'none' },
+      paper: { borderRadius: 0, border: 'none' },
+    },
+  },
+  MuiDialog: {
+    styleOverrides: {
+      paper: { borderRadius: 0 },
     },
   },
   MuiPagination: {
     styleOverrides: {
-      root: { '& .MuiPaginationItem-root': { borderRadius: 6, fontWeight: 700, minWidth: 40, height: 40 } },
+      root: { '& .MuiPaginationItem-root': { borderRadius: 2, fontWeight: 700, minWidth: 40, height: 40 } },
     },
   },
   MuiToggleButton: {
     styleOverrides: {
       root: {
-        borderRadius: 6,
+        borderRadius: 2,
         fontWeight: 700,
         textTransform: 'none',
         borderWidth: 1.5,
@@ -201,27 +195,27 @@ const componentOverrides: ThemeOptions['components'] = {
   },
   MuiToggleButtonGroup: {
     styleOverrides: {
-      root: { borderRadius: 6 },
+      root: { borderRadius: 2 },
     },
   },
   MuiMenu: {
     styleOverrides: {
-      paper: { borderRadius: 8, border: '1px solid rgba(23,24,43,0.08)', boxShadow: '0 8px 32px rgba(23,24,43,0.15)' },
+      paper: { borderRadius: 2, border: '1px solid rgba(23,24,43,0.08)', boxShadow: '0 4px 16px rgba(23,24,43,0.12)' },
     },
   },
   MuiPopover: {
     styleOverrides: {
-      paper: { borderRadius: 8, border: '1px solid rgba(23,24,43,0.08)', boxShadow: '0 8px 32px rgba(23,24,43,0.15)' },
+      paper: { borderRadius: 2, border: '1px solid rgba(23,24,43,0.08)', boxShadow: '0 4px 16px rgba(23,24,43,0.12)' },
     },
   },
   MuiTooltip: {
     styleOverrides: {
-      tooltip: { borderRadius: 6, fontSize: '0.8125rem', padding: '8px 12px', fontWeight: 600 },
+      tooltip: { borderRadius: 2, fontSize: '0.8125rem', padding: '8px 12px', fontWeight: 600 },
     },
   },
   MuiTableContainer: {
     styleOverrides: {
-      root: { borderRadius: 8 },
+      root: { borderRadius: 0 },
     },
   },
   MuiTableCell: {
@@ -231,7 +225,7 @@ const componentOverrides: ThemeOptions['components'] = {
   },
   MuiAlert: {
     styleOverrides: {
-      root: { borderRadius: 8, fontWeight: 500 },
+      root: { borderRadius: 0, fontWeight: 500 },
     },
   },
   MuiBreadcrumbs: {
@@ -285,7 +279,7 @@ export const lightTheme = createTheme({
     },
   },
   typography: commonTypography,
-  shape: { borderRadius: 4 },
+  shape: { borderRadius: 2 },
   shadows: [
     'none',
     '0 1px 2px rgba(23,24,43,0.04), 0 8px 24px -8px rgba(23,24,43,0.12)',
@@ -353,19 +347,17 @@ export const darkTheme = createTheme({
     },
   },
   typography: commonTypography,
-  shape: { borderRadius: 4 },
+  shape: { borderRadius: 2 },
   components: {
     ...componentOverrides,
     MuiCard: {
       styleOverrides: {
         root: {
-          borderRadius: 8,
-          border: '1px solid rgba(255,255,255,0.06)',
-          backgroundImage: 'linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0))',
-          transition: 'transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease',
+          borderRadius: 0,
+          border: '1px solid rgba(255,255,255,0.08)',
+          transition: 'border-color 180ms ease',
           '&:hover': {
-            boxShadow: '0 8px 28px -8px rgba(0,0,0,0.3), 0 2px 6px rgba(0,0,0,0.2)',
-            borderColor: 'rgba(59,130,246,0.3)',
+            borderColor: 'rgba(255,255,255,0.18)',
           },
         },
       },
@@ -373,16 +365,16 @@ export const darkTheme = createTheme({
     MuiPaper: {
       styleOverrides: {
         ...(componentOverrides.MuiPaper?.styleOverrides || {}),
-        elevation1: { boxShadow: '0 1px 2px rgba(0,0,0,0.2), 0 8px 24px -8px rgba(0,0,0,0.4)' },
-        elevation2: { boxShadow: '0 2px 6px rgba(0,0,0,0.25), 0 12px 32px -8px rgba(0,0,0,0.45)' },
-        elevation3: { boxShadow: '0 4px 12px rgba(0,0,0,0.3), 0 20px 40px -12px rgba(0,0,0,0.5)' },
+        elevation1: { boxShadow: '0 1px 2px rgba(0,0,0,0.3)' },
+        elevation2: { boxShadow: '0 2px 4px rgba(0,0,0,0.35)' },
+        elevation3: { boxShadow: '0 3px 6px rgba(0,0,0,0.4)' },
       },
     },
     MuiTextField: {
       styleOverrides: {
         root: {
           '& .MuiOutlinedInput-root': {
-            borderRadius: 6,
+            borderRadius: 2,
             backgroundColor: 'rgba(255,255,255,0.04)',
             transition: 'all 150ms ease',
             '&:hover': { backgroundColor: 'rgba(255,255,255,0.07)' },
