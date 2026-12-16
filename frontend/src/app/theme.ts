@@ -99,10 +99,11 @@ const componentOverrides: ThemeOptions['components'] = {
       root: {
         borderRadius: 4,
         border: '1px solid rgba(23,24,43,0.08)',
-        boxShadow: 'none',
-        transition: 'border-color 180ms ease',
+        boxShadow: '0 1px 2px rgba(23,24,43,0.04), 0 2px 8px -2px rgba(23,24,43,0.06)',
+        transition: 'box-shadow 180ms ease, border-color 180ms ease',
         '&:hover': {
           borderColor: 'rgba(23,24,43,0.18)',
+          boxShadow: '0 2px 4px rgba(23,24,43,0.05), 0 8px 20px -6px rgba(23,24,43,0.12)',
         },
       },
     },
@@ -112,13 +113,13 @@ const componentOverrides: ThemeOptions['components'] = {
       root: { borderRadius: 4 },
       rounded: { borderRadius: 4 },
       elevation1: {
-        boxShadow: '0 1px 2px rgba(23,24,43,0.05)',
+        boxShadow: '0 1px 2px rgba(23,24,43,0.05), 0 4px 12px -4px rgba(23,24,43,0.08)',
       },
       elevation2: {
-        boxShadow: '0 2px 4px rgba(23,24,43,0.06)',
+        boxShadow: '0 2px 4px rgba(23,24,43,0.06), 0 8px 24px -6px rgba(23,24,43,0.12)',
       },
       elevation3: {
-        boxShadow: '0 3px 6px rgba(23,24,43,0.07)',
+        boxShadow: '0 4px 8px rgba(23,24,43,0.07), 0 16px 32px -8px rgba(23,24,43,0.16)',
       },
     },
   },
@@ -156,7 +157,7 @@ const componentOverrides: ThemeOptions['components'] = {
   },
   MuiAppBar: {
     styleOverrides: {
-      root: { boxShadow: 'none' },
+      root: { boxShadow: '0 1px 2px rgba(23,24,43,0.04)' },
     },
   },
   MuiAvatar: {
@@ -174,7 +175,7 @@ const componentOverrides: ThemeOptions['components'] = {
   },
   MuiDialog: {
     styleOverrides: {
-      paper: { borderRadius: 4 },
+      paper: { borderRadius: 4, boxShadow: '0 12px 40px -8px rgba(23,24,43,0.25)' },
     },
   },
   MuiPagination: {
@@ -200,12 +201,12 @@ const componentOverrides: ThemeOptions['components'] = {
   },
   MuiMenu: {
     styleOverrides: {
-      paper: { borderRadius: 4, border: '1px solid rgba(23,24,43,0.08)', boxShadow: '0 4px 16px rgba(23,24,43,0.12)' },
+      paper: { borderRadius: 4, border: '1px solid rgba(23,24,43,0.08)', boxShadow: '0 8px 24px rgba(23,24,43,0.14)' },
     },
   },
   MuiPopover: {
     styleOverrides: {
-      paper: { borderRadius: 4, border: '1px solid rgba(23,24,43,0.08)', boxShadow: '0 4px 16px rgba(23,24,43,0.12)' },
+      paper: { borderRadius: 4, border: '1px solid rgba(23,24,43,0.08)', boxShadow: '0 8px 24px rgba(23,24,43,0.14)' },
     },
   },
   MuiTooltip: {
@@ -220,7 +221,7 @@ const componentOverrides: ThemeOptions['components'] = {
   },
   MuiTableCell: {
     styleOverrides: {
-      head: { fontWeight: 700, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#5E6478' },
+      head: { fontWeight: 700, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em' },
     },
   },
   MuiAlert: {
@@ -257,8 +258,8 @@ export const lightTheme = createTheme({
       dark: '#1E3A8A',
       contrastText: '#ffffff',
     },
-    success: { main: '#059669', light: '#10B981', dark: '#047857' },
-    warning: { main: '#D97706', light: '#F59E0B', dark: '#B45309' },
+    success: { main: '#047857', light: '#10B981', dark: '#065F46' },
+    warning: { main: '#B45309', light: '#F59E0B', dark: '#92400E' },
     error: { main: '#DC2626', light: '#EF4444', dark: '#B91C1C' },
     info: { main: '#1E40AF', light: '#3B82F6', dark: '#1E3A8A' },
     background: {
@@ -270,7 +271,7 @@ export const lightTheme = createTheme({
       secondary: '#5E6478',
       disabled: '#94A3B8',
     },
-    divider: 'rgba(23,24,43,0.06)',
+    divider: 'rgba(23,24,43,0.1)',
     action: {
       hover: 'rgba(29,78,216,0.06)',
       selected: 'rgba(29,78,216,0.12)',
@@ -323,12 +324,12 @@ export const darkTheme = createTheme({
       main: '#3B82F6',
       light: '#60A5FA',
       dark: '#2563EB',
-      contrastText: '#172554',
+      contrastText: '#0F172A',
     },
     success: { main: '#10B981', light: '#34D399', dark: '#059669' },
     warning: { main: '#F59E0B', light: '#FBBF24', dark: '#D97706' },
-    error: { main: '#EF4444', light: '#F87171', dark: '#DC2626' },
-    info: { main: '#3B82F6', light: '#60A5FA', dark: '#2563EB' },
+    error: { main: '#F87171', light: '#FCA5A5', dark: '#DC2626' },
+    info: { main: '#60A5FA', light: '#93C5FD', dark: '#3B82F6' },
     background: {
       default: '#0C1526',
       paper: '#152238',
@@ -338,7 +339,7 @@ export const darkTheme = createTheme({
       secondary: '#94A3B8',
       disabled: '#64748B',
     },
-    divider: 'rgba(255,255,255,0.06)',
+    divider: 'rgba(255,255,255,0.12)',
     action: {
       hover: 'rgba(96,165,250,0.1)',
       selected: 'rgba(96,165,250,0.18)',
@@ -355,9 +356,11 @@ export const darkTheme = createTheme({
         root: {
           borderRadius: 4,
           border: '1px solid rgba(255,255,255,0.08)',
-          transition: 'border-color 180ms ease',
+          boxShadow: '0 1px 2px rgba(0,0,0,0.4)',
+          transition: 'box-shadow 180ms ease, border-color 180ms ease',
           '&:hover': {
             borderColor: 'rgba(255,255,255,0.18)',
+            boxShadow: '0 4px 16px rgba(0,0,0,0.45)',
           },
         },
       },
@@ -365,9 +368,9 @@ export const darkTheme = createTheme({
     MuiPaper: {
       styleOverrides: {
         ...(componentOverrides.MuiPaper?.styleOverrides || {}),
-        elevation1: { boxShadow: '0 1px 2px rgba(0,0,0,0.3)' },
-        elevation2: { boxShadow: '0 2px 4px rgba(0,0,0,0.35)' },
-        elevation3: { boxShadow: '0 3px 6px rgba(0,0,0,0.4)' },
+        elevation1: { boxShadow: '0 1px 2px rgba(0,0,0,0.35), 0 4px 12px -4px rgba(0,0,0,0.4)' },
+        elevation2: { boxShadow: '0 2px 4px rgba(0,0,0,0.4), 0 8px 24px -6px rgba(0,0,0,0.45)' },
+        elevation3: { boxShadow: '0 4px 8px rgba(0,0,0,0.45), 0 16px 32px -8px rgba(0,0,0,0.5)' },
       },
     },
     MuiTextField: {
@@ -399,6 +402,34 @@ export const darkTheme = createTheme({
           ...(componentOverrides.MuiButton?.styleOverrides?.outlined as object || {}),
           '&:hover': { backgroundColor: 'rgba(59,130,246,0.15)' },
         },
+      },
+    },
+    MuiAppBar: {
+      styleOverrides: {
+        root: { boxShadow: '0 1px 2px rgba(0,0,0,0.4)' },
+      },
+    },
+    MuiMenu: {
+      styleOverrides: {
+        paper: {
+          borderRadius: 4,
+          border: '1px solid rgba(255,255,255,0.08)',
+          boxShadow: '0 8px 24px rgba(0,0,0,0.55)',
+        },
+      },
+    },
+    MuiPopover: {
+      styleOverrides: {
+        paper: {
+          borderRadius: 4,
+          border: '1px solid rgba(255,255,255,0.08)',
+          boxShadow: '0 8px 24px rgba(0,0,0,0.55)',
+        },
+      },
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: { borderRadius: 4, boxShadow: '0 16px 48px -8px rgba(0,0,0,0.6)' },
       },
     },
   },

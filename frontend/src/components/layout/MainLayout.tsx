@@ -448,6 +448,7 @@ export default function MainLayout() {
             zIndex: 1200,
             borderTop: '1px solid',
             borderColor: 'divider',
+            boxShadow: '0 -1px 4px rgba(0,0,0,0.08)',
           }}
           elevation={0}
         >

@@ -590,7 +590,7 @@ export default function CreateListingPage() {
                                   e.stopPropagation();
                                   setAsCover(i);
                                 }}
-                                sx={{ bgcolor: 'rgba(255,255,255,0.92)', '&:hover': { color: 'secondary.main', bgcolor: '#fff' } }}
+                                sx={{ bgcolor: 'rgba(255,255,255,0.92)', color: '#0F172A', '&:hover': { color: 'secondary.main', bgcolor: '#fff' } }}
                               >
                                 <StarIcon fontSize="small" />
                               </IconButton>
@@ -602,7 +602,7 @@ export default function CreateListingPage() {
                                 e.stopPropagation();
                                 removePhoto(i);
                               }}
-                              sx={{ bgcolor: 'rgba(255,255,255,0.92)', '&:hover': { color: 'error.main', bgcolor: '#fff' } }}
+                              sx={{ bgcolor: 'rgba(255,255,255,0.92)', color: '#0F172A', '&:hover': { color: 'error.main', bgcolor: '#fff' } }}
                             >
                               <DeleteIcon fontSize="small" />
                             </IconButton>

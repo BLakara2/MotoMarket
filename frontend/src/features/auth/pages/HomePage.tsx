@@ -166,7 +166,7 @@ export default function HomePage() {
                   onKeyDown={(e) => e.key === 'Enter' && submitSearch()}
                   slotProps={{
                     input: {
-                      startAdornment: <SearchIcon sx={{ mr: 1, color: 'text.secondary', fontSize: 20 }} />,
+                      startAdornment: <SearchIcon sx={{ mr: 1, color: '#64748B', fontSize: 20 }} />,
                     },
                   }}
                   sx={{ '& .MuiOutlinedInput-root': { bgcolor: 'transparent', borderRadius: 4 } }}

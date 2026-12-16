@@ -113,10 +113,10 @@ export default function ListingDetailPage() {
                   />
                   <Stack direction="row" spacing={0.75} sx={{ position: 'absolute', top: 14, left: 14 }}>
                     <Chip label={listing.condition} size="small" color="secondary" sx={{ fontWeight: 800, height: 22, borderRadius: 4 }} />
-                    <Chip label={getTypeLabel(listing.type)} size="small" sx={{ bgcolor: 'rgba(255,255,255,0.9)', fontWeight: 800, height: 22, borderRadius: 4 }} />
+                    <Chip label={getTypeLabel(listing.type)} size="small" sx={{ bgcolor: 'rgba(255,255,255,0.9)', color: '#0F172A', fontWeight: 800, height: 22, borderRadius: 4 }} />
                   </Stack>
                   <Stack direction="row" spacing={1} sx={{ position: 'absolute', top: 14, right: 14 }}>
-                    <Button size="small" variant="contained" startIcon={<ShareIcon />} sx={{ bgcolor: 'rgba(255,255,255,0.92)', color: 'text.primary', '&:hover': { bgcolor: '#fff' }, borderRadius: 4 }}>
+                    <Button size="small" variant="contained" startIcon={<ShareIcon />} sx={{ bgcolor: 'rgba(255,255,255,0.92)', color: '#0F172A', '&:hover': { bgcolor: '#fff' }, borderRadius: 4 }}>
                       Partager
                     </Button>
                   </Stack>
@@ -129,7 +129,7 @@ export default function ListingDetailPage() {
                 </Box>
               ) : (
                 <Box sx={{ height: { xs: 300, md: 460 }, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: '#DBEAFE' }}>
-                  <Typography color="text.secondary" sx={{ fontWeight: 600 }}>Aucune photo</Typography>
+                  <Typography sx={{ fontWeight: 600, color: '#1E3A8A' }}>Aucune photo</Typography>
                 </Box>
               )}
               {images.length > 1 && (

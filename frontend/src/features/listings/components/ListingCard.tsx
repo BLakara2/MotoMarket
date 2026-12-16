@@ -120,7 +120,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
             bottom: 10,
             left: 10,
             bgcolor: 'rgba(255,255,255,0.96)',
-            color: 'primary.main',
+            color: '#0F172A',
             fontWeight: 800,
             fontSize: '0.85rem',
             px: 0.75,
