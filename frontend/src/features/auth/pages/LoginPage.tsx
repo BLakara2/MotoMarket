@@ -84,7 +84,7 @@ export default function LoginPage() {
         <Box sx={{ position: 'absolute', inset: 0, background: 'url(https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=1200&auto=format&fit=crop) center/cover', opacity: 0.2 }} />
         <Box sx={{ position: 'relative' }}>
           <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-            <Box sx={{ width: 44, height: 44, borderRadius: 2, bgcolor: 'rgba(255,255,255,0.14)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(255,255,255,0.2)' }}>
+            <Box sx={{ width: 44, height: 44, borderRadius: 4, bgcolor: 'rgba(255,255,255,0.14)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(255,255,255,0.2)' }}>
               <MotoIcon />
             </Box>
             <Typography variant="h6" sx={{ fontWeight: 800 }}>MotoMarket</Typography>
@@ -120,13 +120,13 @@ export default function LoginPage() {
 
       {/* Formulaire */}
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', p: { xs: 3, md: 6 }, bgcolor: 'background.default' }}>
-        <Paper sx={{ p: { xs: 3.5, md: 5 }, width: '100%', maxWidth: 460, borderRadius: 0, elevation: 1 }}>
+        <Paper sx={{ p: { xs: 3.5, md: 5 }, width: '100%', maxWidth: 460, borderRadius: 4, elevation: 1 }}>
           <Typography variant="h4" sx={{ fontWeight: 800 }}>Connexion</Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, mb: 3 }}>
             Ravi de vous revoir. Connectez-vous pour continuer.
           </Typography>
 
-          {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 2 }}>{error}</Alert>}
+          {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 4 }}>{error}</Alert>}
 
           <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
             <TextField
@@ -138,7 +138,7 @@ export default function LoginPage() {
               helperText={errors.email?.message}
               autoComplete="email"
               slotProps={{ input: { startAdornment: <InputAdornment position="start"><EmailIcon fontSize="small" color="action" /></InputAdornment> } }}
-              sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
+              sx={{ '& .MuiOutlinedInput-root': { borderRadius: 4 } }}
             />
             <TextField
               {...register('password')}
@@ -161,14 +161,14 @@ export default function LoginPage() {
                   ),
                 },
               }}
-              sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
+              sx={{ '& .MuiOutlinedInput-root': { borderRadius: 4 } }}
             />
             <Typography variant="body2" sx={{ textAlign: 'right', mt: 0.5 }}>
               <Link component={RouterLink} to="/login" sx={{ fontWeight: 700, color: 'secondary.main' }}>
                 Mot de passe oublié ?
               </Link>
             </Typography>
-            <Button type="submit" variant="contained" color="secondary" fullWidth size="large" disabled={isLoading} sx={{ mt: 2.5, borderRadius: 2 }}>
+            <Button type="submit" variant="contained" color="secondary" fullWidth size="large" disabled={isLoading} sx={{ mt: 2.5, borderRadius: 4 }}>
               {isLoading ? 'Connexion…' : 'Se connecter'}
             </Button>
           </Box>

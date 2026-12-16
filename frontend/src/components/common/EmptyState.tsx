@@ -33,7 +33,7 @@ export default function EmptyState({
         sx={{
           width: 80,
           height: 80,
-          borderRadius: 2,
+          borderRadius: 4,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -51,7 +51,7 @@ export default function EmptyState({
         {description}
       </Typography>
       {action ? (
-        <Button variant="contained" color="secondary" onClick={action.onClick} sx={{ mt: 1.5, borderRadius: 2 }} startIcon={<AddIcon />}>
+        <Button variant="contained" color="secondary" onClick={action.onClick} sx={{ mt: 1.5, borderRadius: 4 }} startIcon={<AddIcon />}>
           {action.label}
         </Button>
       ) : null}
@@ -69,5 +69,5 @@ export function PageHeader({ title, subtitle }: { title: string; subtitle?: stri
 }
 
 export function ProPaper({ children }: { children: React.ReactNode }) {
-  return <Paper sx={{ p: 3, borderRadius: 0, elevation: 1 }}>{children}</Paper>;
+  return <Paper sx={{ p: 3, borderRadius: 4, elevation: 1 }}>{children}</Paper>;
 }

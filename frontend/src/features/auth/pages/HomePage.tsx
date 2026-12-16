@@ -149,7 +149,7 @@ export default function HomePage() {
                 sx={{
                   mt: 3.5,
                   p: 1,
-                  borderRadius: 0,
+                  borderRadius: 4,
                   display: 'flex',
                   gap: 1,
                   flexDirection: { xs: 'column', sm: 'row' },
@@ -169,21 +169,21 @@ export default function HomePage() {
                       startAdornment: <SearchIcon sx={{ mr: 1, color: 'text.secondary', fontSize: 20 }} />,
                     },
                   }}
-                  sx={{ '& .MuiOutlinedInput-root': { bgcolor: 'transparent', borderRadius: 2 } }}
+                  sx={{ '& .MuiOutlinedInput-root': { bgcolor: 'transparent', borderRadius: 4 } }}
                 />
                 <TextField
                   select
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   slotProps={{ select: { displayEmpty: true } }}
-                  sx={{ minWidth: { sm: 180 }, '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
+                  sx={{ minWidth: { sm: 180 }, '& .MuiOutlinedInput-root': { borderRadius: 4 } }}
                 >
                   <MenuItem value="">Toute l'île</MenuItem>
                   {['Antananarivo', 'Toamasina', 'Antsirabe', 'Mahajanga', 'Fianarantsoa', 'Toliara'].map((c) => (
                     <MenuItem key={c} value={c}>{c}</MenuItem>
                   ))}
                 </TextField>
-                <Button variant="contained" color="secondary" size="large" onClick={submitSearch} sx={{ whiteSpace: 'nowrap', px: 3.5, borderRadius: 2 }}>
+                <Button variant="contained" color="secondary" size="large" onClick={submitSearch} sx={{ whiteSpace: 'nowrap', px: 3.5, borderRadius: 4 }}>
                   Rechercher
                 </Button>
               </Paper>
@@ -214,9 +214,9 @@ export default function HomePage() {
                       <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.6)' }}>Honda CB500F · Toamasina</Typography>
                     </Box>
                     <Box sx={{ flexGrow: 1 }} />
-                    <Chip label="-12%" size="small" sx={{ bgcolor: '#1D4ED8', color: '#fff', fontWeight: 800, borderRadius: 2 }} />
+                    <Chip label="-12%" size="small" sx={{ bgcolor: '#1D4ED8', color: '#fff', fontWeight: 800, borderRadius: 4 }} />
                   </Stack>
-                  <Box sx={{ borderRadius: 2, overflow: 'hidden', mb: 2 }}>
+                  <Box sx={{ borderRadius: 4, overflow: 'hidden', mb: 2 }}>
                     <img src={FEATURED[1].img} alt="moto" style={{ height: 200, width: '100%', objectFit: 'cover' }} />
                   </Box>
                   <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
@@ -224,7 +224,7 @@ export default function HomePage() {
                       <Typography variant="h6" sx={{ fontWeight: 800 }}>15 900 000 Ar</Typography>
                       <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.6)' }}>2021 · 18 200 km · Vérifié</Typography>
                     </Box>
-                    <Button variant="contained" color="secondary" component={Link} to="/search" endIcon={<ArrowIcon />} size="small" sx={{ borderRadius: 2 }}>
+                    <Button variant="contained" color="secondary" component={Link} to="/search" endIcon={<ArrowIcon />} size="small" sx={{ borderRadius: 4 }}>
                       Voir
                     </Button>
                   </Stack>
@@ -237,7 +237,7 @@ export default function HomePage() {
 
       {/* ============ UNIVERS ============ */}
       <Container maxWidth="xl" sx={{ mt: { xs: 3, md: -4 }, position: 'relative', zIndex: 2 }}>
-        <Paper sx={{ p: { xs: 2, md: 3 }, borderRadius: 0, elevation: 1 }}>
+        <Paper sx={{ p: { xs: 2, md: 3 }, borderRadius: 4, elevation: 1 }}>
           <Stack direction="row" sx={{ mb: 2.5, alignItems: 'center', justifyContent: 'space-between' }}>
             <Typography variant="h5" sx={{ fontWeight: 800 }}>Trois univers, une seule adresse</Typography>
             <MuiLink component={Link} to="/search" underline="hover" sx={{ fontWeight: 700, color: 'secondary.main', fontSize: '0.875rem' }}>
@@ -311,7 +311,7 @@ export default function HomePage() {
                     alignItems: 'center',
                     gap: 1,
                     cursor: 'pointer',
-                    borderRadius: 0,
+                    borderRadius: 4,
                     transition: 'border-color 180ms ease',
                     border: '1px solid rgba(23,24,43,0.08)',
                     '&:hover': {
@@ -344,7 +344,7 @@ export default function HomePage() {
             <Typography variant="h4" sx={{ fontWeight: 800, mb: 0.5 }}>Annonces à la une</Typography>
             <Typography variant="body1" color="text.secondary">Les meilleures opportunités, vérifiées par nos équipes.</Typography>
           </Box>
-          <Button component={Link} to="/search" variant="outlined" endIcon={<ArrowIcon />} sx={{ display: { xs: 'none', sm: 'inline-flex' }, borderRadius: 2 }}>
+          <Button component={Link} to="/search" variant="outlined" endIcon={<ArrowIcon />} sx={{ display: { xs: 'none', sm: 'inline-flex' }, borderRadius: 4 }}>
             Voir les 12 400 annonces
           </Button>
         </Stack>
@@ -359,7 +359,7 @@ export default function HomePage() {
               >
                 <Box sx={{ position: 'relative', height: 200, overflow: 'hidden' }}>
                   <img src={m.img} alt={m.brand} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 400ms ease' }} />
-                  <Chip label={m.tag} size="small" color="secondary" sx={{ position: 'absolute', top: 10, left: 10, fontWeight: 800, borderRadius: 2, height: 22 }} />
+                  <Chip label={m.tag} size="small" color="secondary" sx={{ position: 'absolute', top: 10, left: 10, fontWeight: 800, borderRadius: 4, height: 22 }} />
                 </Box>
                 <CardContent sx={{ p: 2 }}>
                   <Typography variant="subtitle1" sx={{ fontWeight: 800, lineHeight: 1.3 }}>{m.brand}</Typography>
@@ -425,10 +425,10 @@ export default function HomePage() {
                 Publier prend 2 minutes — c'est gratuit.
               </Typography>
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 3 }}>
-                <Button variant="contained" color="secondary" size="large" startIcon={<AddIcon />} component={Link} to={PUBLISH_PATH} sx={{ borderRadius: 2 }}>
+                <Button variant="contained" color="secondary" size="large" startIcon={<AddIcon />} component={Link} to={PUBLISH_PATH} sx={{ borderRadius: 4 }}>
                   Publier mon annonce
                 </Button>
-                <Button variant="outlined" size="large" component={Link} to="/search" sx={{ color: '#fff', borderColor: 'rgba(255,255,255,0.3)', borderRadius: 2, '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,0.08)' } }}>
+                <Button variant="outlined" size="large" component={Link} to="/search" sx={{ color: '#fff', borderColor: 'rgba(255,255,255,0.3)', borderRadius: 4, '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,0.08)' } }}>
                   Voir comment ça marche
                 </Button>
               </Stack>

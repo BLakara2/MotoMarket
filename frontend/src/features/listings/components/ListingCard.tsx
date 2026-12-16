@@ -82,12 +82,12 @@ export default function ListingCard({ listing }: ListingCardProps) {
           }}
         />
         <Stack direction="row" spacing={0.75} sx={{ position: 'absolute', top: 10, left: 10 }}>
-          <Chip label={getTypeLabel(listing.type)} color="secondary" size="small" sx={{ fontWeight: 800, height: 22, borderRadius: 2 }} />
+          <Chip label={getTypeLabel(listing.type)} color="secondary" size="small" sx={{ fontWeight: 800, height: 22, borderRadius: 4 }} />
           {isMoto && listing.year && (
             <Chip
               label={`${listing.year}`}
               size="small"
-              sx={{ bgcolor: 'rgba(15,23,42,0.85)', color: '#fff', fontWeight: 800, height: 22, borderRadius: 2 }}
+              sx={{ bgcolor: 'rgba(15,23,42,0.85)', color: '#fff', fontWeight: 800, height: 22, borderRadius: 4 }}
             />
           )}
         </Stack>
@@ -95,7 +95,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
           <Chip
             label="Sponsorisé"
             size="small"
-            sx={{ position: 'absolute', top: 40, left: 10, bgcolor: '#0F172A', color: '#fff', fontWeight: 800, height: 22, borderRadius: 2 }}
+            sx={{ position: 'absolute', top: 40, left: 10, bgcolor: '#0F172A', color: '#fff', fontWeight: 800, height: 22, borderRadius: 4 }}
           />
         )}
         <IconButton
@@ -125,7 +125,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
             fontSize: '0.85rem',
             px: 0.75,
             py: 0.25,
-            borderRadius: 2,
+            borderRadius: 4,
             boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
           }}
         />
@@ -179,7 +179,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
         </Box>
 
         <Stack direction="row" spacing={0.75} sx={{ mt: 1 }}>
-          <Chip label={listing.condition} size="small" variant="outlined" sx={{ fontWeight: 700, height: 22, borderRadius: 2 }} />
+          <Chip label={listing.condition} size="small" variant="outlined" sx={{ fontWeight: 700, height: 22, borderRadius: 4 }} />
         </Stack>
       </CardContent>
     </Card>

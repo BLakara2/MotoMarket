@@ -9,12 +9,12 @@ export default function MessagesPage() {
       <PageHeader title="Messages" subtitle="Échangez avec les vendeurs et suivez vos discussions." />
       <Grid container spacing={3}>
         <Grid size={{ xs: 12, md: 4 }}>
-          <Paper sx={{ p: 2.5, borderRadius: 0, elevation: 1 }}>
+          <Paper sx={{ p: 2.5, borderRadius: 4, elevation: 1 }}>
             <Stack direction="row" spacing={1.5} sx={{ mb: 2, alignItems: 'center' }}>
               <Avatar sx={{ bgcolor: 'rgba(29,78,216,0.1)', color: 'secondary.main' }}><MessageIcon fontSize="small" /></Avatar>
               <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>Conversations</Typography>
               <Box sx={{ flexGrow: 1 }} />
-              <Chip label="0" size="small" sx={{ height: 22, borderRadius: 2 }} />
+              <Chip label="0" size="small" sx={{ height: 22, borderRadius: 4 }} />
             </Stack>
             <EmptyState
               title="Aucune conversation"
@@ -23,7 +23,7 @@ export default function MessagesPage() {
           </Paper>
         </Grid>
         <Grid size={{ xs: 12, md: 8 }}>
-          <Paper sx={{ p: 2.5, minHeight: 420, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 0, elevation: 1 }}>
+          <Paper sx={{ p: 2.5, minHeight: 420, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 4, elevation: 1 }}>
             <Box sx={{ textAlign: 'center', maxWidth: 360 }}>
               <Avatar sx={{ mx: 'auto', mb: 2, width: 64, height: 64, bgcolor: 'secondary.main' }}>
                 <MessageIcon />

@@ -92,7 +92,7 @@ export default function ListingListPage() {
         {/* Header */}
         <Stack spacing={2} sx={{ mb: 3, justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <Box>
-            <Chip label={`${data?.pagination.total ?? '—'} annonces`} color="secondary" size="small" sx={{ mb: 1, fontWeight: 800, height: 24, borderRadius: 2 }} />
+            <Chip label={`${data?.pagination.total ?? '—'} annonces`} color="secondary" size="small" sx={{ mb: 1, fontWeight: 800, height: 24, borderRadius: 4 }} />
             <Typography variant="h3" sx={{ fontWeight: 800, fontSize: { xs: '1.8rem', md: '2.3rem' }, lineHeight: 1.15 }}>
               {getPageTitle()}
             </Typography>
@@ -103,14 +103,14 @@ export default function ListingListPage() {
         </Stack>
 
         {/* Barre de filtres */}
-        <Paper sx={{ p: 2, mb: 2, borderRadius: 0, elevation: 1, display: 'flex', gap: 1.5, flexDirection: { xs: 'column', md: 'row' }, alignItems: { md: 'center' } }}>
+        <Paper sx={{ p: 2, mb: 2, borderRadius: 4, elevation: 1, display: 'flex', gap: 1.5, flexDirection: { xs: 'column', md: 'row' }, alignItems: { md: 'center' } }}>
           <ToggleButtonGroup
             value={typeFilter}
             exclusive
             onChange={handleTypeChange}
             size="small"
             color="secondary"
-            sx={{ flexShrink: 0, '& .MuiToggleButton-root': { fontWeight: 700, px: 1.5, borderRadius: 2 } }}
+            sx={{ flexShrink: 0, '& .MuiToggleButton-root': { fontWeight: 700, px: 1.5, borderRadius: 4 } }}
           >
             {TYPE_OPTIONS.map((option) => (
               <ToggleButton key={option.value} value={option.value} sx={{ fontWeight: 700 }}>
@@ -128,14 +128,14 @@ export default function ListingListPage() {
                 startAdornment: <SearchIcon sx={{ mr: 1, color: 'text.secondary' }} />,
               },
             }}
-            sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
+            sx={{ '& .MuiOutlinedInput-root': { borderRadius: 4 } }}
           />
           <TextField
             select
             label="Trier par"
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            sx={{ minWidth: { md: 200 }, '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
+            sx={{ minWidth: { md: 200 }, '& .MuiOutlinedInput-root': { borderRadius: 4 } }}
           >
             {SORT_OPTIONS.map((option) => (
               <MenuItem key={option.value} value={option.value}>
@@ -154,7 +154,7 @@ export default function ListingListPage() {
               onClick={() => setQuick(quick === f ? null : f)}
               color={quick === f ? 'secondary' : 'default'}
               variant={quick === f ? 'filled' : 'outlined'}
-              sx={{ fontWeight: 700, flexShrink: 0, height: 28, borderRadius: 2 }}
+              sx={{ fontWeight: 700, flexShrink: 0, height: 28, borderRadius: 4 }}
             />
           ))}
         </Stack>
@@ -164,7 +164,7 @@ export default function ListingListPage() {
           <Grid container spacing={3}>
             {Array.from({ length: 8 }).map((_, i) => (
               <Grid key={i} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
-                <Paper sx={{ overflow: 'hidden', borderRadius: 0, border: '1px solid rgba(23,24,43,0.06)' }}>
+                <Paper sx={{ overflow: 'hidden', borderRadius: 4, border: '1px solid rgba(23,24,43,0.06)' }}>
                   <Skeleton variant="rectangular" height={210} />
                   <Box sx={{ p: 2 }}>
                     <Skeleton width="70%" height={28} />
@@ -178,7 +178,7 @@ export default function ListingListPage() {
         ) : error ? (
           <ErrorMessage onRetry={() => refetch()} />
         ) : !data?.data.length ? (
-          <Paper sx={{ py: 4, borderRadius: 0, elevation: 1, border: '1px solid rgba(23,24,43,0.06)' }}>
+          <Paper sx={{ py: 4, borderRadius: 4, elevation: 1, border: '1px solid rgba(23,24,43,0.06)' }}>
             <EmptyState
               title="Aucune annonce trouvée"
               description="Essayez de modifier vos filtres ou lancez une nouvelle recherche."
@@ -205,7 +205,7 @@ export default function ListingListPage() {
                 onChange={(_, newPage) => { setPage(newPage); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                 color="secondary"
                 size="large"
-                sx={{ '& .MuiPaginationItem-root': { borderRadius: 2, fontWeight: 700 } }}
+                sx={{ '& .MuiPaginationItem-root': { borderRadius: 4, fontWeight: 700 } }}
               />
             </Box>
           </>

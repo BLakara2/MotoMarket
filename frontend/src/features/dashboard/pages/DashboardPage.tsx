@@ -313,7 +313,7 @@ export default function DashboardPage() {
               Ventes, prospects et performance de votre activité.
             </Typography>
           </Box>
-          <Button variant="contained" color="secondary" startIcon={<AddIcon />} component={Link} to="/dashboard/listings/new" sx={{ borderRadius: 2 }}>
+          <Button variant="contained" color="secondary" startIcon={<AddIcon />} component={Link} to="/dashboard/listings/new" sx={{ borderRadius: 4 }}>
             Nouvelle annonce
           </Button>
         </Stack>
@@ -322,7 +322,7 @@ export default function DashboardPage() {
         <Grid container spacing={2.5} sx={{ mb: 3 }}>
           {kpis.map((k) => (
             <Grid key={k.label} size={{ xs: 12, sm: 6, md: 3 }}>
-              <Paper sx={{ p: 2.5, height: '100%', borderRadius: 0, elevation: 1 }}>
+              <Paper sx={{ p: 2.5, height: '100%', borderRadius: 4, elevation: 1 }}>
                 <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 1.5 }}>
                   <Avatar sx={{ bgcolor: 'rgba(29,78,216,0.1)', color: 'secondary.main', width: 44, height: 44 }}>
                     {k.icon}
@@ -338,7 +338,7 @@ export default function DashboardPage() {
                     size="small"
                     color={k.trend ? 'success' : 'default'}
                     variant="outlined"
-                    sx={{ height: 22, borderRadius: 2 }}
+                    sx={{ height: 22, borderRadius: 4 }}
                   />
                 </Box>
               </Paper>
@@ -349,11 +349,11 @@ export default function DashboardPage() {
         {/* 2 — Ventes + Campagnes */}
         <Grid container spacing={2.5} sx={{ mb: 3 }}>
           <Grid size={{ xs: 12, md: 7 }}>
-            <Paper sx={{ p: 3, height: '100%', borderRadius: 0, elevation: 1 }}>
+            <Paper sx={{ p: 3, height: '100%', borderRadius: 4, elevation: 1 }}>
               <SectionTitle
                 title="Activité des 7 derniers jours"
                 subtitle="Vues de vos annonces"
-                action={<Chip label={`Total : ${fmtNum(o.totalViews)} vues`} size="small" color="secondary" sx={{ height: 24, borderRadius: 2 }} />}
+                action={<Chip label={`Total : ${fmtNum(o.totalViews)} vues`} size="small" color="secondary" sx={{ height: 24, borderRadius: 4 }} />}
               />
               <Sparkline data={DEMO_VISITORS_WEEK.map((v) => Math.round((v / 980) * Math.max(o.totalViews / 7, 10)))} />
               <Stack direction="row" spacing={3} sx={{ mt: 2 }}>
@@ -370,7 +370,7 @@ export default function DashboardPage() {
             </Paper>
           </Grid>
           <Grid size={{ xs: 12, md: 5 }}>
-            <Paper sx={{ p: 3, height: '100%', borderRadius: 0, elevation: 1 }}>
+            <Paper sx={{ p: 3, height: '100%', borderRadius: 4, elevation: 1 }}>
               <SectionTitle title="Campagnes marketing" subtitle={`La plus rentable : ${bestCampaign.name}`} />
               <Table size="small">
                 <TableHead>
@@ -419,7 +419,7 @@ export default function DashboardPage() {
         {/* 3 — Top motos + Visiteurs + Social */}
         <Grid container spacing={2.5} sx={{ mb: 3 }}>
           <Grid size={{ xs: 12, md: 5 }}>
-            <Paper sx={{ p: 3, height: '100%', borderRadius: 0, elevation: 1 }}>
+            <Paper sx={{ p: 3, height: '100%', borderRadius: 4, elevation: 1 }}>
               <SectionTitle title="Top de vos annonces" subtitle="Les plus consultées" />
               {data.topListings.length === 0 ? (
                 <Typography variant="body2" color="text.secondary">
@@ -441,7 +441,7 @@ export default function DashboardPage() {
                         sx={{
                           width: 64,
                           height: 48,
-                          borderRadius: 2,
+                          borderRadius: 4,
                           overflow: 'hidden',
                           bgcolor: 'background.subtle',
                           flexShrink: 0,
@@ -475,7 +475,7 @@ export default function DashboardPage() {
             </Paper>
           </Grid>
           <Grid size={{ xs: 12, md: 4 }}>
-            <Paper sx={{ p: 3, height: '100%', borderRadius: 0, elevation: 1 }}>
+            <Paper sx={{ p: 3, height: '100%', borderRadius: 4, elevation: 1 }}>
               <SectionTitle title="Visiteurs" subtitle="Origine du trafic (7 j)" />
               <Donut segments={DEMO_SOURCES} />
               <Divider sx={{ my: 2 }} />
@@ -491,7 +491,7 @@ export default function DashboardPage() {
             </Paper>
           </Grid>
           <Grid size={{ xs: 12, md: 3 }}>
-            <Paper sx={{ p: 3, height: '100%', borderRadius: 0, elevation: 1 }}>
+            <Paper sx={{ p: 3, height: '100%', borderRadius: 4, elevation: 1 }}>
               <SectionTitle title="Réseaux sociaux" subtitle="Communauté" />
               <Stack spacing={2}>
                 {DEMO_SOCIAL.map((s) => (
@@ -502,7 +502,7 @@ export default function DashboardPage() {
                     <Box>
                       <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                         <Typography variant="body2" sx={{ fontWeight: 800 }}>{s.network}</Typography>
-                        <Chip label={s.growth} size="small" color="success" variant="outlined" sx={{ height: 20, fontSize: '0.65rem', borderRadius: 2 }} />
+                        <Chip label={s.growth} size="small" color="success" variant="outlined" sx={{ height: 20, fontSize: '0.65rem', borderRadius: 4 }} />
                       </Stack>
                       <Typography variant="caption" color="text.secondary">{s.followers} abonnés</Typography>
                       <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>{s.topPost}</Typography>
@@ -518,7 +518,7 @@ export default function DashboardPage() {
         {/* 4 — Prospects + Alertes + Commercial */}
         <Grid container spacing={2.5}>
           <Grid size={{ xs: 12, md: 5 }}>
-            <Paper sx={{ p: 3, height: '100%', borderRadius: 0, elevation: 1 }}>
+            <Paper sx={{ p: 3, height: '100%', borderRadius: 4, elevation: 1 }}>
               <SectionTitle
                 title="Prospects récents"
                 subtitle={`${o.unreadMessages} message(s) sans réponse`}
@@ -554,7 +554,7 @@ export default function DashboardPage() {
                       <Box sx={{ flexGrow: 1, minWidth: 0 }}>
                         <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                           <Typography variant="body2" sx={{ fontWeight: 800 }}>{lead.buyerName}</Typography>
-                          {lead.unread && <Chip label="Nouveau" size="small" color="success" sx={{ height: 20, fontSize: '0.65rem', borderRadius: 2 }} />}
+                          {lead.unread && <Chip label="Nouveau" size="small" color="success" sx={{ height: 20, fontSize: '0.65rem', borderRadius: 4 }} />}
                         </Stack>
                         <Typography variant="caption" color="secondary.main" sx={{ fontWeight: 700 }}>
                           {lead.listingTitle}
@@ -574,7 +574,7 @@ export default function DashboardPage() {
             </Paper>
           </Grid>
           <Grid size={{ xs: 12, md: 4 }}>
-            <Paper sx={{ p: 3, height: '100%', borderRadius: 0, elevation: 1 }}>
+            <Paper sx={{ p: 3, height: '100%', borderRadius: 4, elevation: 1 }}>
               <SectionTitle title="Alertes & actions" subtitle="À traiter en priorité" />
               <Stack spacing={2}>
                 {alerts.map((a) => (
@@ -626,7 +626,7 @@ export default function DashboardPage() {
                   </Box>
                 ))}
               </Stack>
-              <Button variant="contained" color="secondary" fullWidth startIcon={<AddIcon />} component={Link} to="/dashboard/listings/new" sx={{ mt: 2.5, borderRadius: 2 }}>
+              <Button variant="contained" color="secondary" fullWidth startIcon={<AddIcon />} component={Link} to="/dashboard/listings/new" sx={{ mt: 2.5, borderRadius: 4 }}>
                 Ajouter au stock
               </Button>
             </Paper>

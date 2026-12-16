@@ -56,7 +56,7 @@ function Logo({ compact = false }: { compact?: boolean }) {
         sx={{
           width: compact ? 34 : 40,
           height: compact ? 34 : 40,
-          borderRadius: 2,
+          borderRadius: 4,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -131,7 +131,7 @@ export default function MainLayout() {
         </IconButton>
       </Box>
       <Divider sx={{ my: 1.5 }} />
-      <List sx={{ '& .MuiListItemButton-root': { borderRadius: 2, mb: 0.5 } }}>
+      <List sx={{ '& .MuiListItemButton-root': { borderRadius: 4, mb: 0.5 } }}>
         {NAV_LINKS.map((item) => (
           <ListItemButton
             key={item.path}
@@ -152,7 +152,7 @@ export default function MainLayout() {
       {isAuthenticated && (
         <>
           <Divider sx={{ my: 1 }} />
-          <List sx={{ '& .MuiListItemButton-root': { borderRadius: 2, mb: 0.5 } }}>
+          <List sx={{ '& .MuiListItemButton-root': { borderRadius: 4, mb: 0.5 } }}>
             <ListItemButton component={Link} to="/dashboard/favorites" onClick={() => setMobileOpen(false)}>
               <ListItemIcon><FavoriteIcon /></ListItemIcon>
               <ListItemText primary="Mes favoris" slotProps={{ primary: { sx: { fontWeight: 700 } } }} />
@@ -182,7 +182,7 @@ export default function MainLayout() {
         component={Link}
         to={PUBLISH_PATH}
         onClick={() => setMobileOpen(false)}
-        sx={{ borderRadius: 2 }}
+        sx={{ borderRadius: 4 }}
       >
         Publier une annonce
       </Button>
@@ -243,7 +243,7 @@ export default function MainLayout() {
                             ? 'rgba(29,78,216,0.1)'
                             : 'rgba(59,130,246,0.14)'
                           : 'transparent',
-                      borderRadius: 2,
+                      borderRadius: 4,
                       px: 1.5,
                       py: 0.5,
                       '&:hover': {
@@ -260,7 +260,7 @@ export default function MainLayout() {
 
             <Box sx={{ flexGrow: 1 }} />
 
-            <IconButton onClick={toggleTheme} aria-label="thème" sx={{ borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
+            <IconButton onClick={toggleTheme} aria-label="thème" sx={{ borderRadius: 4, border: '1px solid', borderColor: 'divider' }}>
               {isDarkMode ? <LightModeIcon fontSize="small" /> : <DarkModeIcon fontSize="small" />}
             </IconButton>
 
@@ -268,12 +268,12 @@ export default function MainLayout() {
               <>
                 {!isMobile && (
                   <>
-                    <IconButton component={Link} to="/dashboard/favorites" aria-label="favoris" sx={{ borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
+                    <IconButton component={Link} to="/dashboard/favorites" aria-label="favoris" sx={{ borderRadius: 4, border: '1px solid', borderColor: 'divider' }}>
                       <Badge badgeContent={0} color="secondary">
                         <FavoriteIcon fontSize="small" />
                       </Badge>
                     </IconButton>
-                    <IconButton component={Link} to="/dashboard/messages" aria-label="messages" sx={{ borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
+                    <IconButton component={Link} to="/dashboard/messages" aria-label="messages" sx={{ borderRadius: 4, border: '1px solid', borderColor: 'divider' }}>
                       <Badge badgeContent={0} color="secondary">
                         <MessageIcon fontSize="small" />
                       </Badge>
@@ -286,7 +286,7 @@ export default function MainLayout() {
                   startIcon={<AddIcon />}
                   component={Link}
                   to={PUBLISH_PATH}
-                  sx={{ display: { xs: 'none', md: 'inline-flex' }, borderRadius: 2 }}
+                  sx={{ display: { xs: 'none', md: 'inline-flex' }, borderRadius: 4 }}
                 >
                   Publier
                 </Button>
@@ -295,7 +295,7 @@ export default function MainLayout() {
                     {user?.firstName?.[0]?.toUpperCase() || <PersonIcon fontSize="small" />}
                   </Avatar>
                 </IconButton>
-                <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={() => setAnchorEl(null)} slotProps={{ paper: { sx: { borderRadius: 2, minWidth: 220, mt: 1 } } }}>
+                <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={() => setAnchorEl(null)} slotProps={{ paper: { sx: { borderRadius: 4, minWidth: 220, mt: 1 } } }}>
                   <Box sx={{ px: 2, py: 1.5 }}>
                     <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
                       {user?.firstName} {user?.lastName}
@@ -322,7 +322,7 @@ export default function MainLayout() {
                     Se connecter
                   </Button>
                 )}
-                <Button variant="contained" color="secondary" component={Link} to="/register" sx={{ display: { xs: 'none', sm: 'inline-flex' }, borderRadius: 2 }}>
+                <Button variant="contained" color="secondary" component={Link} to="/register" sx={{ display: { xs: 'none', sm: 'inline-flex' }, borderRadius: 4 }}>
                   Créer un compte
                 </Button>
                 <Button
@@ -330,7 +330,7 @@ export default function MainLayout() {
                   color="secondary"
                   component={Link}
                   to={PUBLISH_PATH}
-                  sx={{ display: { xs: 'inline-flex', sm: 'none' }, minHeight: 40, borderRadius: 2 }}
+                  sx={{ display: { xs: 'inline-flex', sm: 'none' }, minHeight: 40, borderRadius: 4 }}
                 >
                   <AddIcon fontSize="small" />
                 </Button>
@@ -416,7 +416,7 @@ export default function MainLayout() {
               sx={{
                 bgcolor: 'rgba(255,255,255,0.05)',
                 border: '1px solid rgba(255,255,255,0.08)',
-                borderRadius: 2,
+                borderRadius: 4,
                 p: 2.5,
               }}
             >
@@ -424,7 +424,7 @@ export default function MainLayout() {
               <Typography variant="body2" sx={{ opacity: 0.7, mt: 0.5, mb: 2, lineHeight: 1.6 }}>
                 Publiez en 2 minutes avec photos, recevez des contacts qualifiés aujourd'hui.
               </Typography>
-              <Button variant="contained" color="secondary" fullWidth startIcon={<AddIcon />} component={Link} to={PUBLISH_PATH} sx={{ borderRadius: 2 }}>
+              <Button variant="contained" color="secondary" fullWidth startIcon={<AddIcon />} component={Link} to={PUBLISH_PATH} sx={{ borderRadius: 4 }}>
                 Publier gratuitement
               </Button>
             </Box>
