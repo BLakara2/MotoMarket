@@ -206,12 +206,6 @@ export default function MainLayout() {
           px: 2,
         }}
       >
-        <Typography variant="caption" sx={{ fontWeight: 700, letterSpacing: '0.03em' }}>
-          NOUVEAU — Motos, pièces & accessoires au même endroit
-          <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
-            {'  '}· Offre Pro avec badge vérifié
-          </Box>
-        </Typography>
       </Box>
 
       <AppBar
