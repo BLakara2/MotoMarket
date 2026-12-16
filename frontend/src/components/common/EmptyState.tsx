@@ -31,9 +31,9 @@ export default function EmptyState({
     >
       <Box
         sx={{
-          width: 88,
-          height: 88,
-          borderRadius: '14px',
+          width: 80,
+          height: 80,
+          borderRadius: 10,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -42,7 +42,7 @@ export default function EmptyState({
           mb: 1,
         }}
       >
-        {icon || <SearchOffIcon sx={{ fontSize: 40 }} />}
+        {icon || <SearchOffIcon sx={{ fontSize: 36 }} />}
       </Box>
       <Typography variant="h6" sx={{ fontWeight: 800 }}>
         {title}
@@ -51,7 +51,7 @@ export default function EmptyState({
         {description}
       </Typography>
       {action ? (
-        <Button variant="contained" color="secondary" onClick={action.onClick} sx={{ mt: 1.5 }} startIcon={<AddIcon />}>
+        <Button variant="contained" color="secondary" onClick={action.onClick} sx={{ mt: 1.5, borderRadius: 6 }} startIcon={<AddIcon />}>
           {action.label}
         </Button>
       ) : null}
@@ -69,5 +69,5 @@ export function PageHeader({ title, subtitle }: { title: string; subtitle?: stri
 }
 
 export function ProPaper({ children }: { children: React.ReactNode }) {
-  return <Paper sx={{ p: 3, borderRadius: 4 }}>{children}</Paper>;
+  return <Paper sx={{ p: 3, borderRadius: 10, elevation: 1 }}>{children}</Paper>;
 }

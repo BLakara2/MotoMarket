@@ -406,7 +406,7 @@ export default function CreateListingPage() {
           Suivez les étapes — votre annonce sera en ligne en moins de 2 minutes.
         </Typography>
 
-        <Paper sx={{ p: { xs: 2.5, md: 4 } }}>
+        <Paper sx={{ p: { xs: 2.5, md: 4 }, borderRadius: 10, elevation: 1 }}>
           {isSubmitting && (
             <Box sx={{ mb: 3 }}>
               <LinearProgress color="secondary" />
@@ -417,7 +417,7 @@ export default function CreateListingPage() {
           )}
 
           {submitError && (
-            <Alert severity="error" sx={{ mb: 3, borderRadius: 3 }} onClose={() => setSubmitError('')}>
+            <Alert severity="error" sx={{ mb: 3, borderRadius: 6 }} onClose={() => setSubmitError('')}>
               {submitError}
             </Alert>
           )}
@@ -431,7 +431,7 @@ export default function CreateListingPage() {
           </Stepper>
 
           {stepError && (
-            <Alert severity="warning" sx={{ mb: 3, borderRadius: 3 }} onClose={() => setStepError('')}>
+            <Alert severity="warning" sx={{ mb: 3, borderRadius: 6 }} onClose={() => setStepError('')}>
               {stepError}
             </Alert>
           )}
@@ -485,7 +485,7 @@ export default function CreateListingPage() {
                   La première photo sera la couverture.
                 </Typography>
                 {draftRestored && photos.length === 0 && (
-                  <Alert severity="info" sx={{ mb: 2, borderRadius: 3 }}>
+                  <Alert severity="info" sx={{ mb: 2, borderRadius: 6 }}>
                     Brouillon restauré — il ne reste qu'à re-sélectionner vos photos.
                   </Alert>
                 )}
@@ -518,7 +518,7 @@ export default function CreateListingPage() {
                     border: '2px dashed',
                     borderColor: isDragging ? 'secondary.main' : 'divider',
                     bgcolor: isDragging ? 'rgba(29,78,216,0.06)' : 'background.default',
-                    borderRadius: 4,
+                    borderRadius: 8,
                     p: { xs: 4, md: 6 },
                     textAlign: 'center',
                     cursor: 'pointer',
@@ -530,7 +530,7 @@ export default function CreateListingPage() {
                     sx={{
                       width: 64,
                       height: 64,
-                      borderRadius: '14px',
+                      borderRadius: 10,
                       mx: 'auto',
                       mb: 1.5,
                       display: 'flex',
@@ -557,7 +557,7 @@ export default function CreateListingPage() {
                         <Box
                           sx={{
                             position: 'relative',
-                            borderRadius: 3,
+                            borderRadius: 6,
                             overflow: 'hidden',
                             border: i === 0 ? '2.5px solid #1D4ED8' : '1px solid',
                             borderColor: i === 0 ? '#1D4ED8' : 'divider',
@@ -809,15 +809,15 @@ export default function CreateListingPage() {
                 <Typography color="text.secondary" sx={{ mb: 2 }}>
                   Voici comment votre annonce apparaîtra aux acheteurs.
                 </Typography>
-                <Paper variant="outlined" sx={{ p: 2.5, borderRadius: 4, bgcolor: 'background.default' }}>
+                <Paper variant="outlined" sx={{ p: 2.5, borderRadius: 10, elevation: 1, bgcolor: 'background.default' }}>
                   <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2.5}>
                     <Box
                       sx={{
                         width: { sm: 220 },
                         height: 160,
-                        borderRadius: 3,
+                        borderRadius: 8,
                         overflow: 'hidden',
-                        bgcolor: 'grey.200',
+                        bgcolor: 'background.subtle',
                         flexShrink: 0,
                       }}
                     >

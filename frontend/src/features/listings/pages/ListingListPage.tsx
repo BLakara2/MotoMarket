@@ -87,13 +87,13 @@ export default function ListingListPage() {
   };
 
   return (
-    <Box sx={{ bgcolor: 'background.default', minHeight: '80vh', py: { xs: 3, md: 5 } }}>
+    <Box sx={{ bgcolor: 'background.default', minHeight: '80vh', py: { xs: 3, md: 4 } }}>
       <Container maxWidth="xl">
         {/* Header */}
-        <Stack spacing={2} sx={{ mb: 3, justifyContent: 'space-between' }}>
+        <Stack spacing={2} sx={{ mb: 3, justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <Box>
-            <Chip label={`${data?.pagination.total ?? '—'} annonces`} color="secondary" size="small" sx={{ mb: 1.5, fontWeight: 800 }} />
-            <Typography variant="h3" sx={{ fontWeight: 800, fontSize: { xs: '1.9rem', md: '2.5rem' } }}>
+            <Chip label={`${data?.pagination.total ?? '—'} annonces`} color="secondary" size="small" sx={{ mb: 1, fontWeight: 800, height: 24, borderRadius: 4 }} />
+            <Typography variant="h3" sx={{ fontWeight: 800, fontSize: { xs: '1.8rem', md: '2.3rem' }, lineHeight: 1.15 }}>
               {getPageTitle()}
             </Typography>
             <Typography variant="body1" color="text.secondary">
@@ -103,17 +103,17 @@ export default function ListingListPage() {
         </Stack>
 
         {/* Barre de filtres */}
-        <Paper sx={{ p: 2, mb: 2, borderRadius: 4, display: 'flex', gap: 1.5, flexDirection: { xs: 'column', md: 'row' }, alignItems: { md: 'center' } }}>
+        <Paper sx={{ p: 2, mb: 2, borderRadius: 8, elevation: 1, display: 'flex', gap: 1.5, flexDirection: { xs: 'column', md: 'row' }, alignItems: { md: 'center' } }}>
           <ToggleButtonGroup
             value={typeFilter}
             exclusive
             onChange={handleTypeChange}
             size="small"
             color="secondary"
-            sx={{ flexShrink: 0 }}
+            sx={{ flexShrink: 0, '& .MuiToggleButton-root': { fontWeight: 700, px: 1.5, borderRadius: 6 } }}
           >
             {TYPE_OPTIONS.map((option) => (
-              <ToggleButton key={option.value} value={option.value} sx={{ fontWeight: 700, px: 2 }}>
+              <ToggleButton key={option.value} value={option.value} sx={{ fontWeight: 700 }}>
                 {option.label}
               </ToggleButton>
             ))}
@@ -128,13 +128,14 @@ export default function ListingListPage() {
                 startAdornment: <SearchIcon sx={{ mr: 1, color: 'text.secondary' }} />,
               },
             }}
+            sx={{ '& .MuiOutlinedInput-root': { borderRadius: 6 } }}
           />
           <TextField
             select
             label="Trier par"
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            sx={{ minWidth: { md: 230 } }}
+            sx={{ minWidth: { md: 200 }, '& .MuiOutlinedInput-root': { borderRadius: 6 } }}
           >
             {SORT_OPTIONS.map((option) => (
               <MenuItem key={option.value} value={option.value}>
@@ -144,7 +145,7 @@ export default function ListingListPage() {
           </TextField>
         </Paper>
 
-        <Stack direction="row" spacing={1} sx={{ mb: 3, overflowX: 'auto', pb: 0.5 }}>
+        <Stack direction="row" spacing={0.75} sx={{ mb: 3, overflowX: 'auto', pb: 0.5 }}>
           {QUICK_FILTERS.map((f) => (
             <Chip
               key={f}
@@ -153,7 +154,7 @@ export default function ListingListPage() {
               onClick={() => setQuick(quick === f ? null : f)}
               color={quick === f ? 'secondary' : 'default'}
               variant={quick === f ? 'filled' : 'outlined'}
-              sx={{ fontWeight: 700, flexShrink: 0 }}
+              sx={{ fontWeight: 700, flexShrink: 0, height: 28, borderRadius: 6 }}
             />
           ))}
         </Stack>
@@ -163,7 +164,7 @@ export default function ListingListPage() {
           <Grid container spacing={3}>
             {Array.from({ length: 8 }).map((_, i) => (
               <Grid key={i} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
-                <Paper sx={{ overflow: 'hidden' }}>
+                <Paper sx={{ overflow: 'hidden', borderRadius: 8, border: '1px solid rgba(23,24,43,0.06)' }}>
                   <Skeleton variant="rectangular" height={210} />
                   <Box sx={{ p: 2 }}>
                     <Skeleton width="70%" height={28} />
@@ -177,7 +178,7 @@ export default function ListingListPage() {
         ) : error ? (
           <ErrorMessage onRetry={() => refetch()} />
         ) : !data?.data.length ? (
-          <Paper sx={{ py: 4 }}>
+          <Paper sx={{ py: 4, borderRadius: 8, elevation: 1, border: '1px solid rgba(23,24,43,0.06)' }}>
             <EmptyState
               title="Aucune annonce trouvée"
               description="Essayez de modifier vos filtres ou lancez une nouvelle recherche."
@@ -197,13 +198,14 @@ export default function ListingListPage() {
               ))}
             </Grid>
 
-            <Box sx={{ display: 'flex', justifyContent: 'center', mt: 5 }}>
+            <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
               <Pagination
                 count={data.pagination.totalPages}
                 page={page}
                 onChange={(_, newPage) => { setPage(newPage); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                 color="secondary"
                 size="large"
+                sx={{ '& .MuiPaginationItem-root': { borderRadius: 6, fontWeight: 700 } }}
               />
             </Box>
           </>

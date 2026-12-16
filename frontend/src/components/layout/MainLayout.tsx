@@ -51,32 +51,32 @@ function Logo({ compact = false }: { compact?: boolean }) {
     <Box
       component={Link}
       to="/"
-      sx={{ display: 'flex', alignItems: 'center', gap: 1.2, textDecoration: 'none' }}
+      sx={{ display: 'flex', alignItems: 'center', gap: 1, textDecoration: 'none' }}
     >
       <Box
         sx={{
-          width: compact ? 36 : 42,
-          height: compact ? 36 : 42,
-          borderRadius: '10px',
+          width: compact ? 34 : 40,
+          height: compact ? 34 : 40,
+          borderRadius: 8,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #1E293B 0%, #1E3A8A 55%, #1D4ED8 130%)',
-          boxShadow: '0 6px 18px rgba(30,58,138,0.35)',
+          background: 'linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #1D4ED8 130%)',
+          boxShadow: '0 4px 14px rgba(30,58,138,0.35)',
           color: '#fff',
         }}
       >
         <MotoIcon fontSize={compact ? 'small' : 'medium'} />
       </Box>
-      <Box sx={{ lineHeight: 1 }}>
+      <Box sx={{ lineHeight: 1, display: { xs: 'none', sm: 'block' } }}>
         <Typography
           variant="h6"
-          sx={{ fontWeight: 800, letterSpacing: '-0.02em', color: 'text.primary', fontSize: '1.15rem' }}
+          sx={{ fontWeight: 800, letterSpacing: '-0.02em', color: 'text.primary', fontSize: '1.1rem', fontFamily: 'var(--font-heading, inherit)' }}
         >
           Moto<span style={{ color: '#1D4ED8' }}>Market</span>
         </Typography>
         {!compact && (
-          <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, letterSpacing: '0.14em', fontSize: '0.62rem' }}>
+          <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 700, letterSpacing: '0.12em', fontSize: '0.6rem' }}>
             MADAGASCAR
           </Typography>
         )}
@@ -133,7 +133,7 @@ export default function MainLayout() {
         </IconButton>
       </Box>
       <Divider sx={{ my: 1.5 }} />
-      <List sx={{ '& .MuiListItemButton-root': { borderRadius: 2, mb: 0.5 } }}>
+      <List sx={{ '& .MuiListItemButton-root': { borderRadius: 6, mb: 0.5 } }}>
         {NAV_LINKS.map((item) => (
           <ListItemButton
             key={item.path}
@@ -154,7 +154,7 @@ export default function MainLayout() {
       {isAuthenticated && (
         <>
           <Divider sx={{ my: 1 }} />
-          <List sx={{ '& .MuiListItemButton-root': { borderRadius: 2, mb: 0.5 } }}>
+          <List sx={{ '& .MuiListItemButton-root': { borderRadius: 6, mb: 0.5 } }}>
             <ListItemButton component={Link} to="/dashboard/favorites" onClick={() => setMobileOpen(false)}>
               <ListItemIcon><FavoriteIcon /></ListItemIcon>
               <ListItemText primary="Mes favoris" slotProps={{ primary: { sx: { fontWeight: 700 } } }} />
@@ -184,6 +184,7 @@ export default function MainLayout() {
         component={Link}
         to={PUBLISH_PATH}
         onClick={() => setMobileOpen(false)}
+        sx={{ borderRadius: 8 }}
       >
         Publier une annonce
       </Button>
@@ -202,12 +203,12 @@ export default function MainLayout() {
         sx={{
           background: 'linear-gradient(90deg, #0F172A 0%, #1E3A8A 60%, #1E293B 100%)',
           color: '#fff',
-          py: 0.7,
+          py: 0.6,
           textAlign: 'center',
           px: 2,
         }}
       >
-        <Typography variant="caption" sx={{ fontWeight: 700, letterSpacing: '0.04em' }}>
+        <Typography variant="caption" sx={{ fontWeight: 700, letterSpacing: '0.03em' }}>
           NOUVEAU — Motos, pièces & accessoires au même endroit
           <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
             {'  '}· Offre Pro avec badge vérifié
@@ -220,13 +221,13 @@ export default function MainLayout() {
         color="inherit"
         sx={{
           backdropFilter: 'blur(16px)',
-          backgroundColor: isDarkMode ? 'rgba(11,11,22,0.82)' : 'rgba(255,255,255,0.85)',
+          backgroundColor: isDarkMode ? 'rgba(11,11,22,0.85)' : 'rgba(255,255,255,0.88)',
           borderBottom: '1px solid',
           borderColor: 'divider',
         }}
       >
         <Container maxWidth="xl">
-          <Toolbar disableGutters sx={{ gap: 2, minHeight: { xs: 64, md: 72 } }}>
+          <Toolbar disableGutters sx={{ gap: 2, minHeight: { xs: 60, md: 68 } }}>
             {isMobile && (
               <IconButton edge="start" onClick={() => setMobileOpen(true)} aria-label="menu">
                 <MenuIcon />
@@ -235,7 +236,7 @@ export default function MainLayout() {
             <Logo compact={isMobile} />
 
             {!isMobile && (
-              <Stack direction="row" spacing={0.5} sx={{ ml: 3 }}>
+              <Stack direction="row" spacing={0.5} sx={{ ml: 2 }}>
                 {NAV_LINKS.map((l) => (
                   <Button
                     key={l.text}
@@ -244,16 +245,19 @@ export default function MainLayout() {
                     sx={{
                       color: isActive(l.path) ? 'secondary.main' : 'text.secondary',
                       fontWeight: 700,
+                      fontSize: '0.875rem',
                       bgcolor: (t) =>
                         isActive(l.path)
                           ? t.palette.mode === 'light'
                             ? 'rgba(29,78,216,0.1)'
-                            : 'rgba(59,130,246,0.16)'
+                            : 'rgba(59,130,246,0.14)'
                           : 'transparent',
-                      borderRadius: 3,
+                      borderRadius: 6,
+                      px: 1.5,
+                      py: 0.5,
                       '&:hover': {
                         bgcolor: (t) =>
-                          t.palette.mode === 'light' ? 'rgba(29,78,216,0.1)' : 'rgba(255,255,255,0.08)',
+                          t.palette.mode === 'light' ? 'rgba(29,78,216,0.08)' : 'rgba(255,255,255,0.06)',
                       },
                     }}
                   >
@@ -265,7 +269,7 @@ export default function MainLayout() {
 
             <Box sx={{ flexGrow: 1 }} />
 
-            <IconButton onClick={toggleTheme} aria-label="thème" sx={{ border: '1px solid', borderColor: 'divider' }}>
+            <IconButton onClick={toggleTheme} aria-label="thème" sx={{ borderRadius: 6, border: '1px solid', borderColor: 'divider' }}>
               {isDarkMode ? <LightModeIcon fontSize="small" /> : <DarkModeIcon fontSize="small" />}
             </IconButton>
 
@@ -273,12 +277,12 @@ export default function MainLayout() {
               <>
                 {!isMobile && (
                   <>
-                    <IconButton component={Link} to="/dashboard/favorites" aria-label="favoris" sx={{ border: '1px solid', borderColor: 'divider' }}>
+                    <IconButton component={Link} to="/dashboard/favorites" aria-label="favoris" sx={{ borderRadius: 6, border: '1px solid', borderColor: 'divider' }}>
                       <Badge badgeContent={0} color="secondary">
                         <FavoriteIcon fontSize="small" />
                       </Badge>
                     </IconButton>
-                    <IconButton component={Link} to="/dashboard/messages" aria-label="messages" sx={{ border: '1px solid', borderColor: 'divider' }}>
+                    <IconButton component={Link} to="/dashboard/messages" aria-label="messages" sx={{ borderRadius: 6, border: '1px solid', borderColor: 'divider' }}>
                       <Badge badgeContent={0} color="secondary">
                         <MessageIcon fontSize="small" />
                       </Badge>
@@ -291,7 +295,7 @@ export default function MainLayout() {
                   startIcon={<AddIcon />}
                   component={Link}
                   to={PUBLISH_PATH}
-                  sx={{ display: { xs: 'none', md: 'inline-flex' } }}
+                  sx={{ display: { xs: 'none', md: 'inline-flex' }, borderRadius: 6 }}
                 >
                   Publier
                 </Button>
@@ -300,7 +304,7 @@ export default function MainLayout() {
                     {user?.firstName?.[0]?.toUpperCase() || <PersonIcon fontSize="small" />}
                   </Avatar>
                 </IconButton>
-                <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={() => setAnchorEl(null)} slotProps={{ paper: { sx: { borderRadius: 3, minWidth: 220, mt: 1 } } }}>
+                <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={() => setAnchorEl(null)} slotProps={{ paper: { sx: { borderRadius: 8, minWidth: 220, mt: 1 } } }}>
                   <Box sx={{ px: 2, py: 1.5 }}>
                     <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
                       {user?.firstName} {user?.lastName}
@@ -323,11 +327,11 @@ export default function MainLayout() {
             ) : (
               <>
                 {!isMobile && (
-                  <Button component={Link} to="/login" sx={{ color: 'text.primary' }}>
+                  <Button component={Link} to="/login" sx={{ color: 'text.primary', fontWeight: 700 }}>
                     Se connecter
                   </Button>
                 )}
-                <Button variant="contained" color="secondary" component={Link} to="/register" sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
+                <Button variant="contained" color="secondary" component={Link} to="/register" sx={{ display: { xs: 'none', sm: 'inline-flex' }, borderRadius: 6 }}>
                   Créer un compte
                 </Button>
                 <Button
@@ -335,7 +339,7 @@ export default function MainLayout() {
                   color="secondary"
                   component={Link}
                   to={PUBLISH_PATH}
-                  sx={{ display: { xs: 'inline-flex', sm: 'none' }, minHeight: 40 }}
+                  sx={{ display: { xs: 'inline-flex', sm: 'none' }, minHeight: 40, borderRadius: 6 }}
                 >
                   <AddIcon fontSize="small" />
                 </Button>
@@ -350,13 +354,13 @@ export default function MainLayout() {
         open={mobileOpen}
         onClose={() => setMobileOpen(false)}
         ModalProps={{ keepMounted: true }}
-        sx={{ '& .MuiDrawer-paper': { boxSizing: 'border-box', width: 320, borderRadius: '0 12px 12px 0' } }}
+        sx={{ '& .MuiDrawer-paper': { boxSizing: 'border-box', width: 300, borderRadius: '0 8px 8px 0', border: 'none' } }}
       >
         {drawerContent}
       </Drawer>
 
       {/* Contenu */}
-      <Box component="main" className="page-enter" sx={{ flexGrow: 1, pb: { xs: 10, md: 0 } }}>
+      <Box component="main" className="page-enter" sx={{ flexGrow: 1, pb: { xs: 8, md: 0 } }}>
         <Outlet />
       </Box>
 
@@ -364,8 +368,8 @@ export default function MainLayout() {
       <Box
         component="footer"
         sx={{
-          mt: 8,
-          background: isDarkMode ? '#0D0D1C' : '#14122B',
+          mt: 6,
+          background: isDarkMode ? '#0C1526' : '#14122B',
           color: '#fff',
           position: 'relative',
           overflow: 'hidden',
@@ -375,52 +379,52 @@ export default function MainLayout() {
           sx={{
             position: 'absolute',
             inset: 0,
-            background: 'radial-gradient(600px 300px at 15% 0%, rgba(59,130,246,0.28), transparent), radial-gradient(600px 300px at 90% 20%, rgba(30,64,175,0.22), transparent)',
+            background: 'radial-gradient(500px 250px at 15% 0%, rgba(59,130,246,0.22), transparent), radial-gradient(500px 250px at 90% 20%, rgba(30,64,175,0.18), transparent)',
             pointerEvents: 'none',
           }}
         />
-        <Container maxWidth="xl" sx={{ position: 'relative', py: 7 }}>
+        <Container maxWidth="xl" sx={{ position: 'relative', py: 6 }}>
           <Box
             sx={{
               display: 'grid',
-              gap: 4,
+              gap: 3.5,
               gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '1.4fr 1fr 1fr 1.2fr' },
             }}
           >
             <Box>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2, mb: 2 }}>
-                <Box sx={{ width: 42, height: 42, borderRadius: 3, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg,#1E40AF,#1D4ED8)', color: '#fff' }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
+                <Box sx={{ width: 40, height: 40, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg,#1E40AF,#1D4ED8)', color: '#fff' }}>
                   <MotoIcon />
                 </Box>
                 <Box>
                   <Typography variant="h6" sx={{ fontWeight: 800 }}>MotoMarket</Typography>
-                  <Typography variant="caption" sx={{ opacity: 0.6, letterSpacing: '0.14em', fontWeight: 700 }}>MADAGASCAR</Typography>
+                  <Typography variant="caption" sx={{ opacity: 0.6, letterSpacing: '0.12em', fontWeight: 700 }}>MADAGASCAR</Typography>
                 </Box>
               </Box>
-              <Typography variant="body2" sx={{ opacity: 0.75, maxWidth: 320, lineHeight: 1.7 }}>
+              <Typography variant="body2" sx={{ opacity: 0.7, maxWidth: 300, lineHeight: 1.7 }}>
                 La marketplace de confiance pour motos, pièces et accessoires à Madagascar.
                 Annonces vérifiées, messagerie sécurisée, vendeurs notés.
               </Typography>
-              <Stack direction="row" spacing={1} sx={{ mt: 2.5 }}>
-                <Chip label="Paiement sécurisé" size="small" sx={{ bgcolor: 'rgba(255,255,255,0.1)', color: '#fff', border: '1px solid rgba(255,255,255,0.15)' }} />
-                <Chip label="Vendeurs vérifiés" size="small" sx={{ bgcolor: 'rgba(255,255,255,0.1)', color: '#fff', border: '1px solid rgba(255,255,255,0.15)' }} />
+              <Stack direction="row" spacing={0.75} sx={{ mt: 2 }}>
+                <Chip label="Paiement sécurisé" size="small" sx={{ bgcolor: 'rgba(255,255,255,0.08)', color: '#fff', border: '1px solid rgba(255,255,255,0.12)', height: 24, borderRadius: 4 }} />
+                <Chip label="Vendeurs vérifiés" size="small" sx={{ bgcolor: 'rgba(255,255,255,0.08)', color: '#fff', border: '1px solid rgba(255,255,255,0.12)', height: 24, borderRadius: 4 }} />
               </Stack>
             </Box>
             <Box>
-              <Typography variant="subtitle2" sx={{ fontWeight: 800, mb: 2, opacity: 0.9 }}>EXPLORER</Typography>
-              <Stack spacing={1}>
+              <Typography variant="subtitle2" sx={{ fontWeight: 800, mb: 1.5, opacity: 0.9 }}>EXPLORER</Typography>
+              <Stack spacing={0.75}>
                 {[['Motos', '/search?type=MOTORCYCLE'], ['Pièces détachées', '/search?type=PART'], ['Accessoires', '/search?type=ACCESSORY'], ['Tout parcourir', '/search']].map(([label, to]) => (
-                  <Typography key={label} component={Link} to={to} variant="body2" sx={{ opacity: 0.7, '&:hover': { opacity: 1, color: '#BFDBFE' } }}>
+                  <Typography key={label} component={Link} to={to} variant="body2" sx={{ opacity: 0.7, '&:hover': { opacity: 1, color: '#BFDBFE' }, fontWeight: 500 }}>
                     {label}
                   </Typography>
                 ))}
               </Stack>
             </Box>
             <Box>
-              <Typography variant="subtitle2" sx={{ fontWeight: 800, mb: 2, opacity: 0.9 }}>MON COMPTE</Typography>
-              <Stack spacing={1}>
+              <Typography variant="subtitle2" sx={{ fontWeight: 800, mb: 1.5, opacity: 0.9 }}>MON COMPTE</Typography>
+              <Stack spacing={0.75}>
                 {[['Se connecter', '/login'], ["Créer un compte", '/register'], ['Messages', '/dashboard/messages'], ['Publier une annonce', PUBLISH_PATH]].map(([label, to]) => (
-                  <Typography key={label} component={Link} to={to} variant="body2" sx={{ opacity: 0.7, '&:hover': { opacity: 1, color: '#BFDBFE' } }}>
+                  <Typography key={label} component={Link} to={to} variant="body2" sx={{ opacity: 0.7, '&:hover': { opacity: 1, color: '#BFDBFE' }, fontWeight: 500 }}>
                     {label}
                   </Typography>
                 ))}
@@ -428,25 +432,25 @@ export default function MainLayout() {
             </Box>
             <Box
               sx={{
-                bgcolor: 'rgba(255,255,255,0.06)',
-                border: '1px solid rgba(255,255,255,0.1)',
-                borderRadius: 4,
-                p: 3,
+                bgcolor: 'rgba(255,255,255,0.05)',
+                border: '1px solid rgba(255,255,255,0.08)',
+                borderRadius: 8,
+                p: 2.5,
               }}
             >
               <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>Vendez plus vite</Typography>
-              <Typography variant="body2" sx={{ opacity: 0.7, mt: 0.5, mb: 2 }}>
+              <Typography variant="body2" sx={{ opacity: 0.7, mt: 0.5, mb: 2, lineHeight: 1.6 }}>
                 Publiez en 2 minutes avec photos, recevez des contacts qualifiés aujourd'hui.
               </Typography>
-              <Button variant="contained" color="secondary" fullWidth startIcon={<AddIcon />} component={Link} to={PUBLISH_PATH}>
+              <Button variant="contained" color="secondary" fullWidth startIcon={<AddIcon />} component={Link} to={PUBLISH_PATH} sx={{ borderRadius: 6 }}>
                 Publier gratuitement
               </Button>
             </Box>
           </Box>
-          <Divider sx={{ my: 4, borderColor: 'rgba(255,255,255,0.1)' }} />
+          <Divider sx={{ my: 3.5, borderColor: 'rgba(255,255,255,0.08)' }} />
           <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 1, alignItems: { sm: 'center' }, justifyContent: 'space-between' }}>
-            <Typography variant="caption" sx={{ opacity: 0.6 }}>© 2026 MotoMarket Madagascar — Tous droits réservés.</Typography>
-            <Typography variant="caption" sx={{ opacity: 0.6 }}>Design & développement — <Box component="span" sx={{ fontWeight: 800, color: '#fff', opacity: 1 }}>Bryan Lakara</Box> · Antananarivo</Typography>
+            <Typography variant="caption" sx={{ opacity: 0.5 }}>© 2026 MotoMarket Madagascar — Tous droits réservés.</Typography>
+            <Typography variant="caption" sx={{ opacity: 0.5 }}>Design & développement — <Box component="span" sx={{ fontWeight: 800, color: '#fff', opacity: 1 }}>Bryan Lakara</Box> · Antananarivo</Typography>
           </Box>
         </Container>
       </Box>
@@ -460,13 +464,13 @@ export default function MainLayout() {
             left: 0,
             right: 0,
             zIndex: 1200,
-            borderRadius: '12px 12px 0 0',
+            borderRadius: '8px 8px 0 0',
             borderTop: '1px solid',
             borderColor: 'divider',
           }}
           elevation={8}
         >
-          <BottomNavigation showLabels value={bottomValue} sx={{ borderRadius: '12px 12px 0 0' }}>
+          <BottomNavigation showLabels value={bottomValue} sx={{ borderRadius: '8px 8px 0 0' }}>
             <BottomNavigationAction label="Accueil" icon={<HomeIcon />} component={Link} to="/" />
             <BottomNavigationAction label="Recherche" icon={<SearchIcon />} component={Link} to="/search" />
             <BottomNavigationAction label="Vendre" icon={<AddIcon />} component={Link} to={PUBLISH_PATH} />

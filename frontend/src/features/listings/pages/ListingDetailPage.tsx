@@ -95,7 +95,7 @@ export default function ListingDetailPage() {
               {listing.title}
             </Typography>
           </Breadcrumbs>
-          <Button startIcon={<BackIcon />} component={Link} to="/search" sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
+          <Button startIcon={<BackIcon />} component={Link} to="/search" sx={{ display: { xs: 'none', sm: 'inline-flex' }, borderRadius: 6 }}>
             Retour
           </Button>
         </Stack>
@@ -103,20 +103,20 @@ export default function ListingDetailPage() {
         <Grid container spacing={3}>
           {/* Galerie */}
           <Grid size={{ xs: 12, md: 8 }}>
-            <Paper sx={{ overflow: 'hidden', p: 0 }}>
+            <Paper sx={{ overflow: 'hidden', p: 0, borderRadius: 10, elevation: 1 }}>
               {images.length > 0 ? (
-                <Box sx={{ position: 'relative', height: { xs: 300, md: 460 }, bgcolor: '#0F1226' }}>
+                <Box sx={{ position: 'relative', height: { xs: 300, md: 460 }, bgcolor: '#0F1226', borderRadius: '10px 10px 0 0' }}>
                   <img
                     src={getFileUrl(images[selectedImg].url)}
                     alt={listing.title}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '10px 10px 0 0' }}
                   />
-                  <Stack direction="row" spacing={1} sx={{ position: 'absolute', top: 14, left: 14 }}>
-                    <Chip label={listing.condition} size="small" color="secondary" sx={{ fontWeight: 800 }} />
-                    <Chip label={getTypeLabel(listing.type)} size="small" sx={{ bgcolor: 'rgba(255,255,255,0.9)', fontWeight: 800 }} />
+                  <Stack direction="row" spacing={0.75} sx={{ position: 'absolute', top: 14, left: 14 }}>
+                    <Chip label={listing.condition} size="small" color="secondary" sx={{ fontWeight: 800, height: 22, borderRadius: 4 }} />
+                    <Chip label={getTypeLabel(listing.type)} size="small" sx={{ bgcolor: 'rgba(255,255,255,0.9)', fontWeight: 800, height: 22, borderRadius: 4 }} />
                   </Stack>
                   <Stack direction="row" spacing={1} sx={{ position: 'absolute', top: 14, right: 14 }}>
-                    <Button size="small" variant="contained" startIcon={<ShareIcon />} sx={{ bgcolor: 'rgba(255,255,255,0.92)', color: 'text.primary', '&:hover': { bgcolor: '#fff' } }}>
+                    <Button size="small" variant="contained" startIcon={<ShareIcon />} sx={{ bgcolor: 'rgba(255,255,255,0.92)', color: 'text.primary', '&:hover': { bgcolor: '#fff' }, borderRadius: 6 }}>
                       Partager
                     </Button>
                   </Stack>
@@ -124,16 +124,16 @@ export default function ListingDetailPage() {
                     icon={<ViewsIcon sx={{ fontSize: 15 }} />}
                     label={`${listing.viewsCount ?? 0} vues`}
                     size="small"
-                    sx={{ position: 'absolute', bottom: 14, right: 14, bgcolor: 'rgba(15,23,42,0.7)', color: '#fff', backdropFilter: 'blur(6px)' }}
+                    sx={{ position: 'absolute', bottom: 14, right: 14, bgcolor: 'rgba(15,23,42,0.7)', color: '#fff', backdropFilter: 'blur(6px)', height: 24, borderRadius: 4 }}
                   />
                 </Box>
               ) : (
-                <Box sx={{ height: { xs: 300, md: 460 }, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: '#DBEAFE' }}>
+                <Box sx={{ height: { xs: 300, md: 460 }, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: '#DBEAFE', borderRadius: '10px 10px 0 0' }}>
                   <Typography color="text.secondary" sx={{ fontWeight: 600 }}>Aucune photo</Typography>
                 </Box>
               )}
               {images.length > 1 && (
-                <Box sx={{ display: 'flex', gap: 1.5, p: 2, overflowX: 'auto' }}>
+                <Box sx={{ display: 'flex', gap: 1, p: 2, overflowX: 'auto', pb: 1 }}>
                   {images.map((img, i) => (
                     <Box
                       key={img.id}
@@ -144,13 +144,13 @@ export default function ListingDetailPage() {
                       sx={{
                         width: 96,
                         height: 72,
-                        borderRadius: 2.5,
+                        borderRadius: 6,
                         flexShrink: 0,
                         objectFit: 'cover',
                         cursor: 'pointer',
                         border: i === selectedImg ? '2.5px solid #1D4ED8' : '2px solid transparent',
                         opacity: i === selectedImg ? 1 : 0.65,
-                        transition: 'all .2s',
+                        transition: 'all 180ms ease',
                       }}
                     />
                   ))}
@@ -159,13 +159,13 @@ export default function ListingDetailPage() {
             </Paper>
 
             {/* Caractéristiques */}
-            <Paper sx={{ p: 3, mt: 3 }}>
+            <Paper sx={{ p: 3, mt: 3, borderRadius: 10, elevation: 1 }}>
               <Typography variant="h6" sx={{ fontWeight: 800 }} gutterBottom>Caractéristiques</Typography>
               {isMoto && motoSpecs.length > 0 && (
                 <Grid container spacing={2} sx={{ mt: 0.5 }}>
                   {motoSpecs.map((s) => (
                     <Grid key={s.label} size={{ xs: 6, sm: 3 }}>
-                      <Box sx={{ bgcolor: 'background.default', borderRadius: 3, p: 2, textAlign: 'center', border: '1px solid', borderColor: 'divider' }}>
+                      <Box sx={{ bgcolor: 'background.default', borderRadius: 8, p: 2, textAlign: 'center', border: '1px solid', borderColor: 'divider' }}>
                         <Box sx={{ color: 'secondary.main', display: 'flex', justifyContent: 'center', mb: 0.5 }}>{s.icon}</Box>
                         <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>{s.label}</Typography>
                         <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>{s.value}</Typography>
@@ -199,7 +199,7 @@ export default function ListingDetailPage() {
             </Paper>
 
             {/* Description */}
-            <Paper sx={{ p: 3, mt: 3 }}>
+            <Paper sx={{ p: 3, mt: 3, borderRadius: 10, elevation: 1 }}>
               <Typography variant="h6" sx={{ fontWeight: 800 }} gutterBottom>Description</Typography>
               <Typography variant="body1" sx={{ whiteSpace: 'pre-wrap', lineHeight: 1.8, color: 'text.secondary' }}>
                 {listing.description}
@@ -235,10 +235,10 @@ export default function ListingDetailPage() {
           {/* Colonne latérale */}
           <Grid size={{ xs: 12, md: 4 }}>
             <Box sx={{ position: { md: 'sticky' }, top: { md: 96 }, display: 'flex', flexDirection: 'column', gap: 2.5 }}>
-              <Paper sx={{ p: 3 }}>
-                <Stack direction="row" spacing={1} sx={{ mb: 1.5 }}>
-                  <Chip label={listing.condition} size="small" />
-                  <Chip label={getTypeLabel(listing.type)} size="small" variant="outlined" />
+              <Paper sx={{ p: 3, borderRadius: 10, elevation: 1 }}>
+                <Stack direction="row" spacing={0.75} sx={{ mb: 1.5 }}>
+                  <Chip label={listing.condition} size="small" sx={{ height: 22, borderRadius: 4 }} />
+                  <Chip label={getTypeLabel(listing.type)} size="small" variant="outlined" sx={{ height: 22, borderRadius: 4 }} />
                 </Stack>
                 <Typography variant="h5" sx={{ fontWeight: 800 }}>
                   {listing.title}
@@ -256,17 +256,17 @@ export default function ListingDetailPage() {
                   {formatPrice(listing.price)}
                 </Typography>
                 {listing.isPriceNegotiable && (
-                  <Chip label="Prix négociable" size="small" color="success" variant="outlined" sx={{ mt: 1 }} />
+                  <Chip label="Prix négociable" size="small" color="success" variant="outlined" sx={{ mt: 1, height: 22, borderRadius: 4 }} />
                 )}
                 <Divider sx={{ my: 2.5 }} />
-                <Button variant="contained" color="secondary" fullWidth size="large" startIcon={<MessageIcon />} sx={{ mb: 1.5 }}>
+                <Button variant="contained" color="secondary" fullWidth size="large" startIcon={<MessageIcon />} sx={{ mb: 1, borderRadius: 6 }}>
                   Contacter le vendeur
                 </Button>
-                <Stack direction="row" spacing={1.5}>
-                  <Button variant="outlined" fullWidth startIcon={<PhoneIcon />}>
+                <Stack direction="row" spacing={1}>
+                  <Button variant="outlined" fullWidth startIcon={<PhoneIcon />} sx={{ borderRadius: 6 }}>
                     Appeler
                   </Button>
-                  <Button variant="outlined" fullWidth startIcon={<FavoriteIcon />}>
+                  <Button variant="outlined" fullWidth startIcon={<FavoriteIcon />} sx={{ borderRadius: 6 }}>
                     Sauvegarder
                   </Button>
                 </Stack>
@@ -275,7 +275,7 @@ export default function ListingDetailPage() {
                 </Typography>
               </Paper>
 
-              <Paper sx={{ p: 3 }}>
+              <Paper sx={{ p: 3, borderRadius: 10, elevation: 1 }}>
                 <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
                   <Avatar sx={{ width: 52, height: 52, bgcolor: 'secondary.main', fontWeight: 800 }}>
                     {listing.seller.firstName?.[0]?.toUpperCase()}
@@ -292,16 +292,16 @@ export default function ListingDetailPage() {
                     </Typography>
                   </Box>
                 </Stack>
-                <Stack direction="row" spacing={1} sx={{ mt: 2 }}>
-                  {listing.seller.isVerifiedSeller && <Chip label="Vérifié" size="small" color="success" />}
-                  {listing.seller.sellerType === 'PROFESSIONAL' && <Chip label="Pro" size="small" color="secondary" variant="outlined" />}
+                <Stack direction="row" spacing={0.75} sx={{ mt: 2 }}>
+                  {listing.seller.isVerifiedSeller && <Chip label="Vérifié" size="small" color="success" sx={{ height: 22, borderRadius: 4 }} />}
+                  {listing.seller.sellerType === 'PROFESSIONAL' && <Chip label="Pro" size="small" color="secondary" variant="outlined" sx={{ height: 22, borderRadius: 4 }} />}
                 </Stack>
-                <Button fullWidth sx={{ mt: 2 }} component={Link} to="/search">
+                <Button fullWidth sx={{ mt: 2, borderRadius: 6 }} component={Link} to="/search">
                   Voir ses annonces
                 </Button>
               </Paper>
 
-              <Paper sx={{ p: 2.5, color: '#fff', background: 'linear-gradient(135deg,#1E293B,#1E3A8A)' }}>
+              <Paper sx={{ p: 2.5, color: '#fff', borderRadius: 10, background: 'linear-gradient(135deg,#1E293B,#1E3A8A)' }}>
                 <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
                   <VerifiedIcon />
                   <Typography variant="body2" sx={{ fontWeight: 600 }}>
