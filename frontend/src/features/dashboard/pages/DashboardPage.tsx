@@ -225,6 +225,7 @@ export default function DashboardPage() {
   const kpis = [
     {
       icon: <BikeIcon />,
+      accent: 'secondary.main',
       label: 'Motos vendues',
       value: String(o.soldListings),
       sub: `Ce mois : ${o.soldThisMonth} · Mois dernier : ${o.soldLastMonth}`,
@@ -233,6 +234,7 @@ export default function DashboardPage() {
     },
     {
       icon: <MoneyIcon />,
+      accent: 'success.main',
       label: "Chiffre d'affaires",
       value: fmtAr(o.revenue),
       sub: `Panier moyen : ${o.soldListings > 0 ? fmtAr(avgBasket) : '—'}`,
@@ -241,6 +243,7 @@ export default function DashboardPage() {
     },
     {
       icon: <LeadsIcon />,
+      accent: 'warning.main',
       label: 'Demandes reçues',
       value: String(o.conversations),
       sub: `${o.unreadMessages} message(s) non lu(s)`,
@@ -249,6 +252,7 @@ export default function DashboardPage() {
     },
     {
       icon: <ConversionIcon />,
+      accent: 'info.main',
       label: 'Conversion vues → favoris',
       value: `${conversionViewsToFav.toFixed(1)} %`,
       sub: `Favoris → contact : ${conversionFavToContact.toFixed(1)} %`,
@@ -322,9 +326,9 @@ export default function DashboardPage() {
         <Grid container spacing={2.5} sx={{ mb: 3 }}>
           {kpis.map((k) => (
             <Grid key={k.label} size={{ xs: 12, sm: 6, md: 3 }}>
-              <Paper sx={{ p: 2.5, height: '100%', borderRadius: 4, elevation: 1 }}>
+              <Paper sx={{ p: 2.5, height: '100%', borderRadius: 4, elevation: 1, borderTop: 3, borderTopColor: k.accent }}>
                 <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 1.5 }}>
-                  <Avatar sx={{ bgcolor: 'rgba(29,78,216,0.1)', color: 'secondary.main', width: 44, height: 44 }}>
+                  <Avatar sx={{ bgcolor: 'action.hover', color: k.accent, width: 44, height: 44 }}>
                     {k.icon}
                   </Avatar>
                   <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 700 }}>{k.label}</Typography>
@@ -443,7 +447,7 @@ export default function DashboardPage() {
                           height: 48,
                           borderRadius: 4,
                           overflow: 'hidden',
-                          bgcolor: 'background.subtle',
+                          bgcolor: 'background.default',
                           flexShrink: 0,
                         }}
                       >

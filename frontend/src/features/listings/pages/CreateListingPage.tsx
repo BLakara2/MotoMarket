@@ -817,7 +817,7 @@ export default function CreateListingPage() {
                         height: 160,
                         borderRadius: 4,
                         overflow: 'hidden',
-                        bgcolor: 'background.subtle',
+                        bgcolor: 'background.default',
                         flexShrink: 0,
                       }}
                     >

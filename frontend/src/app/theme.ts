@@ -113,6 +113,7 @@ const componentOverrides: ThemeOptions['components'] = {
       root: { borderRadius: 4 },
       rounded: { borderRadius: 4 },
       elevation1: {
+        border: '1px solid rgba(23,24,43,0.1)',
         boxShadow: '0 1px 2px rgba(23,24,43,0.05), 0 4px 12px -4px rgba(23,24,43,0.08)',
       },
       elevation2: {
@@ -263,7 +264,7 @@ export const lightTheme = createTheme({
     error: { main: '#DC2626', light: '#EF4444', dark: '#B91C1C' },
     info: { main: '#1E40AF', light: '#3B82F6', dark: '#1E3A8A' },
     background: {
-      default: '#F4F4F8',
+      default: '#EDEFF4',
       paper: '#FFFFFF',
     },
     text: {
@@ -331,7 +332,7 @@ export const darkTheme = createTheme({
     error: { main: '#F87171', light: '#FCA5A5', dark: '#DC2626' },
     info: { main: '#60A5FA', light: '#93C5FD', dark: '#3B82F6' },
     background: {
-      default: '#0C1526',
+      default: '#080F1C',
       paper: '#152238',
     },
     text: {
@@ -368,7 +369,7 @@ export const darkTheme = createTheme({
     MuiPaper: {
       styleOverrides: {
         ...(componentOverrides.MuiPaper?.styleOverrides || {}),
-        elevation1: { boxShadow: '0 1px 2px rgba(0,0,0,0.35), 0 4px 12px -4px rgba(0,0,0,0.4)' },
+        elevation1: { border: '1px solid rgba(255,255,255,0.12)', boxShadow: '0 1px 2px rgba(0,0,0,0.35), 0 4px 12px -4px rgba(0,0,0,0.4)' },
         elevation2: { boxShadow: '0 2px 4px rgba(0,0,0,0.4), 0 8px 24px -6px rgba(0,0,0,0.45)' },
         elevation3: { boxShadow: '0 4px 8px rgba(0,0,0,0.45), 0 16px 32px -8px rgba(0,0,0,0.5)' },
       },
@@ -389,7 +390,7 @@ export const darkTheme = createTheme({
     },
     MuiChip: {
       styleOverrides: {
-        root: { backgroundColor: 'rgba(255,255,255,0.06)' },
+        root: { backgroundColor: 'rgba(255,255,255,0.1)' },
         clickable: { '&:hover': { backgroundColor: 'rgba(59,130,246,0.2)' } },
       },
     },

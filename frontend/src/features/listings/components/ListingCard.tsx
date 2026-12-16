@@ -49,7 +49,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
         },
       }}
     >
-      <Box sx={{ position: 'relative', height: 210, overflow: 'hidden', bgcolor: 'background.subtle' }}>
+      <Box sx={{ position: 'relative', height: 210, overflow: 'hidden', bgcolor: 'background.default' }}>
         {listing.primaryImage ? (
           <CardMedia
             className="listing-img"
