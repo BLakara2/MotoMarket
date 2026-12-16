@@ -317,7 +317,7 @@ export default function HomePage() {
                     '&:hover': {
                       borderColor: 'rgba(29,78,216,0.3)',
                       '& .style-arrow': { opacity: 1, transform: 'translateX(0)' },
-                      '& .style-icon': { bgcolor: 'secondary.main', color: '#fff' },
+                      '& .style-icon': { bgcolor: 'secondary.main', color: 'secondary.contrastText' },
                     },
                   }}
                 >
@@ -391,7 +391,7 @@ export default function HomePage() {
             ].map((f) => (
               <Grid key={f.title} size={{ xs: 12, md: 4 }}>
                 <Paper sx={{ p: 2, height: '100%', border: '1px solid rgba(23,24,43,0.08)', transition: 'border-color 180ms ease', '&:hover': { borderColor: 'rgba(29,78,216,0.25)' } }}>
-                  <Avatar sx={{ mb: 1.5, width: 48, height: 48, bgcolor: 'secondary.main', color: '#fff' }}>
+                  <Avatar sx={{ mb: 1.5, width: 48, height: 48, bgcolor: 'secondary.main', color: 'secondary.contrastText' }}>
                     {f.icon}
                   </Avatar>
                   <Typography variant="h6" sx={{ fontWeight: 800, mb: 0.5 }} gutterBottom>{f.title}</Typography>

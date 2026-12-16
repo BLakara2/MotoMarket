@@ -43,37 +43,6 @@ const componentOverrides: ThemeOptions['components'] = {
   },
   MuiButton: {
     defaultProps: { disableElevation: true },
-    variants: [
-      {
-        props: { variant: 'contained', color: 'primary' },
-        style: {
-          background: '#0F172A',
-          color: '#fff',
-          '&:hover': { background: '#1E293B' },
-          transition: 'background-color 150ms ease',
-        },
-      },
-      {
-        props: { variant: 'contained', color: 'secondary' },
-        style: {
-          background: '#1D4ED8',
-          color: '#fff',
-          '&:hover': { background: '#1E3A8A' },
-          transition: 'background-color 150ms ease',
-        },
-      },
-      {
-        props: { variant: 'outlined', color: 'secondary' },
-        style: {
-          borderWidth: 1.5,
-          color: '#1D4ED8',
-          '&:hover': {
-            borderWidth: 1.5,
-            background: 'rgba(29,78,216,0.08)',
-          },
-        },
-      },
-    ],
     styleOverrides: {
       root: {
         textTransform: 'none',
@@ -322,9 +291,9 @@ export const darkTheme = createTheme({
       contrastText: '#0F172A',
     },
     secondary: {
-      main: '#3B82F6',
-      light: '#60A5FA',
-      dark: '#2563EB',
+      main: '#60A5FA',
+      light: '#93C5FD',
+      dark: '#3B82F6',
       contrastText: '#0F172A',
     },
     success: { main: '#10B981', light: '#34D399', dark: '#059669' },
@@ -333,7 +302,7 @@ export const darkTheme = createTheme({
     info: { main: '#60A5FA', light: '#93C5FD', dark: '#3B82F6' },
     background: {
       default: '#080F1C',
-      paper: '#152238',
+      paper: '#1B2B45',
     },
     text: {
       primary: '#F1F5F9',
@@ -356,7 +325,7 @@ export const darkTheme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 4,
-          border: '1px solid rgba(255,255,255,0.08)',
+          border: '1px solid rgba(255,255,255,0.12)',
           boxShadow: '0 1px 2px rgba(0,0,0,0.4)',
           transition: 'box-shadow 180ms ease, border-color 180ms ease',
           '&:hover': {
@@ -414,7 +383,7 @@ export const darkTheme = createTheme({
       styleOverrides: {
         paper: {
           borderRadius: 4,
-          border: '1px solid rgba(255,255,255,0.08)',
+          border: '1px solid rgba(255,255,255,0.12)',
           boxShadow: '0 8px 24px rgba(0,0,0,0.55)',
         },
       },
@@ -423,7 +392,7 @@ export const darkTheme = createTheme({
       styleOverrides: {
         paper: {
           borderRadius: 4,
-          border: '1px solid rgba(255,255,255,0.08)',
+          border: '1px solid rgba(255,255,255,0.12)',
           boxShadow: '0 8px 24px rgba(0,0,0,0.55)',
         },
       },

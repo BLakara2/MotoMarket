@@ -264,7 +264,7 @@ export default function DashboardPage() {
   const alerts: Array<{ icon: React.ReactNode; color: string; title: string; desc: string; link?: string; linkLabel?: string }> = [];
   if (o.draftListings > 0) {
     alerts.push({
-      icon: <AlertIcon />, color: '#D97706',
+      icon: <AlertIcon />, color: 'warning.main',
       title: `${o.draftListings} brouillon(s) non publié(s)`,
       desc: 'Finalisez vos annonces pour les rendre visibles.',
       link: '/dashboard/listings/new', linkLabel: 'Publier',
@@ -272,7 +272,7 @@ export default function DashboardPage() {
   }
   if (o.unreadMessages > 0) {
     alerts.push({
-      icon: <MessageIcon />, color: '#1D4ED8',
+      icon: <MessageIcon />, color: 'secondary.main',
       title: `${o.unreadMessages} message(s) sans réponse`,
       desc: 'Répondez vite : les vendeurs réactifs vendent 2× plus.',
       link: '/dashboard/messages', linkLabel: 'Répondre',
@@ -280,7 +280,7 @@ export default function DashboardPage() {
   }
   if (o.pausedListings > 0) {
     alerts.push({
-      icon: <EventIcon />, color: '#1E40AF',
+      icon: <EventIcon />, color: 'info.main',
       title: `${o.pausedListings} annonce(s) en pause`,
       desc: 'Réactivez-les pour regagner en visibilité.',
       link: '/search', linkLabel: 'Voir',
@@ -288,7 +288,7 @@ export default function DashboardPage() {
   }
   if (o.activeListings > 0 && o.activeListings < 3) {
     alerts.push({
-      icon: <OpportunityIcon />, color: '#D97706',
+      icon: <OpportunityIcon />, color: 'warning.main',
       title: 'Stock faible',
       desc: `Seulement ${o.activeListings} annonce(s) active(s). Ajoutez du stock pour capter plus de contacts.`,
       link: '/dashboard/listings/new', linkLabel: 'Ajouter',
@@ -296,7 +296,7 @@ export default function DashboardPage() {
   }
   if (alerts.length === 0) {
     alerts.push({
-      icon: <OpportunityIcon />, color: '#0E9F6E',
+      icon: <OpportunityIcon />, color: 'success.main',
       title: 'Tout est en ordre',
       desc: 'Aucune action urgente. Pensez à renouveler vos photos pour booster vos vues.',
     });
@@ -438,7 +438,7 @@ export default function DashboardPage() {
                       to={`/listings/${l.id}`}
                       sx={{ display: 'flex', gap: 1.5, alignItems: 'center', textDecoration: 'none', color: 'inherit' }}
                     >
-                      <Avatar sx={{ bgcolor: i === 0 ? 'secondary.main' : 'action.selected', color: i === 0 ? '#fff' : 'text.primary', fontWeight: 800, width: 36, height: 36 }}>
+                      <Avatar sx={{ bgcolor: i === 0 ? 'secondary.main' : 'action.selected', color: i === 0 ? 'secondary.contrastText' : 'text.primary', fontWeight: 800, width: 36, height: 36 }}>
                         {i + 1}
                       </Avatar>
                       <Box
@@ -583,7 +583,7 @@ export default function DashboardPage() {
               <Stack spacing={2}>
                 {alerts.map((a) => (
                   <Box key={a.title} sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
-                    <Avatar sx={{ bgcolor: `${a.color}1A`, color: a.color, width: 40, height: 40 }}>
+                    <Avatar sx={{ bgcolor: 'action.hover', color: a.color, width: 40, height: 40 }}>
                       {a.icon}
                     </Avatar>
                     <Box sx={{ flexGrow: 1 }}>

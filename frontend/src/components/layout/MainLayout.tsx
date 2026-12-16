@@ -71,7 +71,7 @@ function Logo({ compact = false }: { compact?: boolean }) {
           variant="h6"
           sx={{ fontWeight: 800, letterSpacing: '-0.02em', color: 'text.primary', fontSize: '1.1rem', fontFamily: 'var(--font-heading, inherit)' }}
         >
-          Moto<span style={{ color: '#1D4ED8' }}>Market</span>
+          Moto<Box component="span" sx={{ color: 'secondary.main' }}>Market</Box>
         </Typography>
         {!compact && (
           <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 700, letterSpacing: '0.12em', fontSize: '0.6rem' }}>

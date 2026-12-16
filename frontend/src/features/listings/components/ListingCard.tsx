@@ -105,7 +105,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
             top: 8,
             right: 8,
             bgcolor: 'rgba(255,255,255,0.95)',
-            '&:hover': { bgcolor: '#fff', color: 'secondary.main' },
+            '&:hover': { bgcolor: '#fff', color: '#1D4ED8' },
             boxShadow: '0 1px 4px rgba(0,0,0,0.12)',
           }}
           size="small"
